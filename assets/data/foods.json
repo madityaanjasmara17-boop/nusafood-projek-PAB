@@ -1,0 +1,1300 @@
+[
+  {
+    "id": "1",
+    "name": "Mie Aceh",
+    "originCity": "Banda Aceh",
+    "city": "Banda Aceh",
+    "originProvince": "Aceh",
+    "province": "Aceh",
+    "islandRegion": "Sumatera",
+    "category": "Makanan Berat",
+    "imagePath": "assets/images/WhatsApp Image 2026-10-30 at 18.46.39.jpeg",
+    "rating": 4.9,
+    "description": "Mie kuning tebal dengan bumbu kari pedas kaya rempah disajikan bersama udang atau daging dan acar mentimun.",
+    "history": "Mie Aceh mencerminkan pengaruh budaya masa lampau di tanah Rencong, memadukan cita rasa kari khas India dengan mie kuning bertekstur kenyal pengaruh Tiongkok.",
+    "tasteCharacteristics": [
+      "Pedas",
+      "Gurih",
+      "Kaya Rempah"
+    ],
+    "ingredients": [
+      "Mie Kuning Basah",
+      "Daging Sapi",
+      "Udang Basah",
+      "Bawang Merah",
+      "Bawang Putih",
+      "Kapulaga",
+      "Bunga Lawang",
+      "Kayu Manis",
+      "Cabai Merah"
+    ],
+    "recipeSteps": [
+      "Haluskan bumbu rempah seperti cabai, bawang merah, bawang putih, dan rempah aromatik.",
+      "Tumis bumbu halus dengan sedikit minyak hingga harum dan matang sempurna.",
+      "Masukkan irisan daging sapi dan udang, aduk hingga berubah warna.",
+      "Tuangkan sedikit kaldu sapi, lalu masukkan mie kuning dan sayuran.",
+      "Masak hingga kuah meresap dan bumbu kari menyelimuti seluruh untaian mie."
+    ],
+    "funFact": "Mie Aceh memiliki tiga varian penyajian tradisional: goreng kering, kuah basah (becek), dan kuah sup kari kental."
+  },
+  {
+    "id": "2",
+    "name": "Bika Ambon",
+    "originCity": "Medan",
+    "city": "Medan",
+    "originProvince": "Sumatera Utara",
+    "province": "Sumatera Utara",
+    "islandRegion": "Sumatera",
+    "category": "Kue Tradisional",
+    "imagePath": "assets/images/WhatsApp Image 2026-10-30 at 18.48.31.jpeg",
+    "rating": 4.8,
+    "description": "Kue berongga sarang lebah berwarna kuning keemasan beraroma daun jeruk dan serai yang legit kenyal.",
+    "history": "Meski bernama Ambon, kue legendaris ini lahir dan dipopulerkan di Jalan Ambon, Kota Medan sejak dekade 1970-an menggunakan tuak nira sebagai bahan pengembang alaminya.",
+    "tasteCharacteristics": [
+      "Manis",
+      "Legit",
+      "Aromatik Daun Jeruk"
+    ],
+    "ingredients": [
+      "Tepung Tapioka",
+      "Santan Kental",
+      "Gula Pasir",
+      "Kuning Telur",
+      "Air Nira / Ragi",
+      "Daun Jeruk Purut",
+      "Serai Wangi",
+      "Kunyit"
+    ],
+    "recipeSteps": [
+      "Campurkan santan, serai, daun jeruk, dan kunyit lalu rebus perlahan hingga wangi, dinginkan.",
+      "Kocok kuning telur dan gula hingga larut, masukkan tepung tapioka dan biang ragi.",
+      "Tuangkan santan aromatik ke dalam adonan, aduk rata dan fermentasikan selama beberapa jam hingga berbuih.",
+      "Tuang adonan ke cetakan panas berpasir agar terbentuk pori-pori sarang lebah vertikal.",
+      "Panggang dengan pintu oven sedikit terbuka hingga matang keemasan dan legit bersarang."
+    ],
+    "funFact": "Struktur rongga sarang lebah yang khas pada Bika Ambon dihasilkan dari fermentasi alami air nira selama berjam-jam."
+  },
+  {
+    "id": "3",
+    "name": "Rendang Daging",
+    "originCity": "Padang",
+    "city": "Padang",
+    "originProvince": "Sumatera Barat",
+    "province": "Sumatera Barat",
+    "islandRegion": "Sumatera",
+    "category": "Makanan Berat",
+    "imagePath": "assets/images/WhatsApp Image 2026-10-30 at 18.50.19.jpeg",
+    "rating": 5.0,
+    "description": "Daging sapi yang dimasak perlahan berjam-jam dalam santan kelapa dan rempah pekat hingga meresap sempurna dan berwarna gelap karamel.",
+    "history": "Rendang merupakan warisan adiluhung Minangkabau yang tercatat sejak abad ke-16, menjadi bekal para perantau Minang karena daya tahan alaminya yang mampu bertahan berbulan-bulan tanpa bahan pengawet buatan.",
+    "tasteCharacteristics": [
+      "Gurih Pekat",
+      "Pedas Hangat",
+      "Kaya Rempah Karamel"
+    ],
+    "ingredients": [
+      "Daging Sapi Gandik",
+      "Santan Kelapa Tua",
+      "Cabai Merah Keriting",
+      "Bawang Merah",
+      "Bawang Putih",
+      "Lengkuas",
+      "Jahe",
+      "Serai",
+      "Daun Kunyit",
+      "Asam Kandis"
+    ],
+    "recipeSteps": [
+      "Potong daging sapi searah serat agar tidak hancur saat dimasak lama.",
+      "Haluskan cabai merah, bawang, jahe, lengkuas, dan rempah aromatik Minang.",
+      "Rebus santan bersama bumbu halus dan dedaunan aromatik hingga mendidih dan mengeluarkan minyak (gulai).",
+      "Masukkan potongan daging, kecilkan api dan aduk berkala hingga santan mengering dan berubah kecokelatan (kalio).",
+      "Lanjutkan proses pematangan perlahan (merendang) hingga bumbu mengering hitam karamel dan meresap sempurna."
+    ],
+    "funFact": "Rendang dinobatkan sebagai salah satu makanan terlezat di dunia versi CNN International berkat kompleksitas rasa karamelisasi santan dan rempahnya."
+  },
+  {
+    "id": "4",
+    "name": "Pempek Palembang",
+    "originCity": "Palembang",
+    "city": "Palembang",
+    "originProvince": "Sumatera Selatan",
+    "province": "Sumatera Selatan",
+    "islandRegion": "Sumatera",
+    "category": "Jajanan Khas",
+    "imagePath": "assets/images/WhatsApp Image 2026-10-30 at 18.53.00.jpeg",
+    "rating": 4.9,
+    "description": "Kudapan kenyal berbahan dasar ikan tenggiri dan sagu, dinikmati bersama cuko asam manis pedas beraroma ebi.",
+    "history": "Awalnya dikenal dengan sebutan kelesan sejak masa Kesultanan Palembang, nama pempek lahir dari sebutan 'Apek', sebutan paman Tionghoa yang menjajakan olahan ikan sagu keliling kota.",
+    "tasteCharacteristics": [
+      "Gurih Ikan",
+      "Kenyal Lembut",
+      "Asam Manis Pedas"
+    ],
+    "ingredients": [
+      "Daging Ikan Tenggiri Giling",
+      "Tepung Sagu Tani",
+      "Air Es",
+      "Garam",
+      "Gula Batok Linggau",
+      "Asam Jawa",
+      "Bawang Putih",
+      "Cabai Rawit Hijau",
+      "Ebi Kering Sangrai"
+    ],
+    "recipeSteps": [
+      "Uleni daging ikan tenggiri dengan air es dan garam hingga adonan kenyal dan padat.",
+      "Masukkan tepung sagu perlahan dengan gerakan lembut agar pempek tidak menjadi keras.",
+      "Bentuk adonan menjadi kapal selam (isi telur), lenjer, atau adaan.",
+      "Rebus pempek dalam air mendidih hingga mengapung matang sempurna, lalu tiriskan dan goreng sesaat sebelum disajikan.",
+      "Masak gula batok, asam jawa, bawang putih, cabai rawit, dan ebi halus hingga mendidih pekat untuk membuat kuah cuko autentik."
+    ],
+    "funFact": "Masyarakat asli Palembang memiliki tradisi 'hirup cuko', yakni menyeruput kuah cuko langsung dari mangkuk kecil setelah menyantap pempek."
+  },
+  {
+    "id": "5",
+    "name": "Siput Gonggong",
+    "originCity": "Tanjung Pinang",
+    "city": "Tanjung Pinang",
+    "originProvince": "Kepulauan Riau",
+    "province": "Kepulauan Riau",
+    "islandRegion": "Sumatera",
+    "category": "Seafood",
+    "imagePath": "assets/images/WhatsApp Image 2026-10-30 at 18.58.19.jpeg",
+    "rating": 4.7,
+    "description": "Siput laut endemik perairan Kepri yang direbus bumbu serai dan dinikmati dengan cocolan sambal cabai rawit pedas.",
+    "history": "Gonggong (Laevistrombus canarium) merupakan fauna laut khas pesisir Kepulauan Riau yang telah menjadi kuliner identitas dan simbol kebanggaan maritim masyarakat Melayu Kepulauan Riau.",
+    "tasteCharacteristics": [
+      "Gurih Manis Alami",
+      "Kenyal Lembut",
+      "Segar Laut"
+    ],
+    "ingredients": [
+      "Siput Gonggong Segar",
+      "Serai Memar",
+      "Jahe",
+      "Garam Laut",
+      "Cabai Rawit Merah",
+      "Bawang Putih",
+      "Kecap Asin / Saus Sambal"
+    ],
+    "recipeSteps": [
+      "Cuci bersih siput gonggong beberapa kali hingga bebas dari pasir pantai.",
+      "Rebus air bersama serai, jahe, dan sedikit garam hingga mendidih harum.",
+      "Masukkan siput gonggong dan rebus selama 10-15 menit hingga matang sempurna.",
+      "Angkat dan tiriskan siput gonggong hangat.",
+      "Sajikan bersama tusuk gigi untuk menarik daging siput keluar dan cocol ke sambal cabai rawit perasan jeruk nipis."
+    ],
+    "funFact": "Gonggong dijadikan inspirasi arsitektur landmark Gedung Gonggong di tepi laut Tanjung Pinang karena nilai kulturalnya yang tinggi."
+  },
+  {
+    "id": "6",
+    "name": "Ikan Salai Asap",
+    "originCity": "Pekanbaru",
+    "city": "Pekanbaru",
+    "originProvince": "Riau",
+    "province": "Riau",
+    "islandRegion": "Sumatera",
+    "category": "Makanan Berat",
+    "imagePath": "assets/images/WhatsApp Image 2026-10-30 at 19.01.27.jpeg",
+    "rating": 4.8,
+    "description": "Ikan air tawar yang diasap tradisional, disiram bumbu lado merah atau santan gulai yang gurih beraroma asap kuat.",
+    "history": "Teknik pengasapan ikan salai telah diwariskan turun-temurun oleh masyarakat tepian Sungai Kampar dan Siak di Riau sebagai kearifan lokal mengawetkan hasil tangkapan sungai yang melimpah.",
+    "tasteCharacteristics": [
+      "Aroma Asap Smokey",
+      "Gurih Kuat",
+      "Pedas Santan"
+    ],
+    "ingredients": [
+      "Ikan Patin / Baung Asap Salai",
+      "Santan Kelapa",
+      "Cabai Merah",
+      "Kunyit",
+      "Lengkuas",
+      "Serai",
+      "Daun Ruku-ruku",
+      "Asam Kandis"
+    ],
+    "recipeSteps": [
+      "Cuci bersih ikan salai asap dengan air hangat untuk membersihkan jelaga berlebih.",
+      "Haluskan cabai merah, kunyit, bawang merah, dan bawang putih.",
+      "Didihkan santan bersama bumbu halus, lengkuas, serai, dan daun ruku-ruku aromatik.",
+      "Masukkan ikan salai asap dan asam kandis, masak dengan api sedang agar santan tidak pecah.",
+      "Biarkan bumbu meresap ke dalam pori-pori daging ikan asap hingga kuah mengental gurih."
+    ],
+    "funFact": "Proses pengasapan tradisional ikan salai menggunakan kayu karet atau sabut kelapa selama 1-2 hari tanpa henti untuk menghasilkan aroma harum yang khas."
+  },
+  {
+    "id": "7",
+    "name": "Pepes Ikan Tempoyak",
+    "originCity": "Bandar Lampung",
+    "city": "Bandar Lampung",
+    "originProvince": "Lampung",
+    "province": "Lampung",
+    "islandRegion": "Sumatera",
+    "category": "Makanan Berat",
+    "imagePath": "assets/images/WhatsApp Image 2026-10-30 at 19.09.51.jpeg",
+    "rating": 4.7,
+    "description": "Ikan air tawar dibumbui fermentasi durian (tempoyak), kunyit, cabai, dibungkus daun pisang lalu dipanggang aromatik.",
+    "history": "Tempoyak merupakan hasil kearifan fermentasi daging buah durian khas suku Melayu dan Lampung yang berakar sejak zaman kerajaan maritim Sriwijaya untuk memperkaya hidangan sungai.",
+    "tasteCharacteristics": [
+      "Asam Segar",
+      "Aromatik Durian",
+      "Pedas Gurih"
+    ],
+    "ingredients": [
+      "Ikan Mas / Patin Segar",
+      "Tempoyak Durian Asli",
+      "Cabai Merah Keriting",
+      "Cabai Rawit",
+      "Kunyit",
+      "Serai",
+      "Daun Kemangi",
+      "Daun Pisang Pembungkus"
+    ],
+    "recipeSteps": [
+      "Bersihkan ikan dan kerat-kerat badannya, lumuri perasan jeruk nipis dan garam.",
+      "Haluskan cabai, kunyit, bawang merah, dan serai, lalu campurkan bersama tempoyak durian matang.",
+      "Balurkan adonan bumbu tempoyak ke seluruh permukaan dan rongga badan ikan secara merata.",
+      "Bungkus ikan bersama daun kemangi menggunakan daun pisang berlapis, sematkan lidi di kedua ujungnya.",
+      "Kukus hingga matang lalu bakar sebentar di atas bara arang hingga daun pisang harum kecokelatan."
+    ],
+    "funFact": "Fermentasi alami tempoyak menghasilkan asam laktat yang tidak hanya melezatkan masakan, tetapi juga melembutkan tekstur daging ikan."
+  },
+  {
+    "id": "8",
+    "name": "Kolak Pisang Kepok",
+    "originCity": "Bengkulu",
+    "city": "Bengkulu",
+    "originProvince": "Bengkulu",
+    "province": "Bengkulu",
+    "islandRegion": "Sumatera",
+    "category": "Kudapan Manis",
+    "imagePath": "assets/images/WhatsApp Image 2026-10-30 at 19.13.34.jpeg",
+    "rating": 4.6,
+    "description": "Potongan pisang kepok manis berkuah santan kental dan gula aren alami dengan aroma daun pandan wangi.",
+    "history": "Kolak memiliki makna filosofis mendalam dalam tradisi Nusantara, berasal dari kata serapan 'Khaliq' (Sang Pencipta), disajikan sebagai hidangan berbuka yang menyejukkan hati dan tubuh.",
+    "tasteCharacteristics": [
+      "Manis Legit",
+      "Gurih Santan",
+      "Aroma Pandan Wangi"
+    ],
+    "ingredients": [
+      "Pisang Kepok Kuning Matang",
+      "Gula Aren Asli",
+      "Santan Kelapa Segar",
+      "Daun Pandan",
+      "Garam Sejumput",
+      "Air Bersih",
+      "Kayu Manis Sedikit"
+    ],
+    "recipeSteps": [
+      "Kupas pisang kepok dan potong serong sesuai selera.",
+      "Rebus gula aren dan daun pandan dalam air hingga larut, lalu saring agar bersih.",
+      "Didihkan kembali air gula aren, masukkan potongan pisang kepok hingga empuk dan manis meresap.",
+      "Tuangkan santan kelapa segar dan sejumput garam sambil terus diaduk perlahan agar santan tidak pecah.",
+      "Masak hingga mendidih lembut dan sajikan hangat atau dingin dengan es batu."
+    ],
+    "funFact": "Pisang kepok kuning dipilih karena teksturnya yang padat dan kenyal sehingga tidak mudah hancur saat direbus dalam santan panas."
+  },
+  {
+    "id": "9",
+    "name": "Lepat Bugis",
+    "originCity": "Jambi",
+    "city": "Jambi",
+    "originProvince": "Jambi",
+    "province": "Jambi",
+    "islandRegion": "Sumatera",
+    "category": "Kue Tradisional",
+    "imagePath": "assets/images/WhatsApp Image 2026-10-30 at 19.18.52.jpeg",
+    "rating": 4.7,
+    "description": "Kue ketan berbalut daun pisang dengan isian unti kelapa manis gula merah yang pulen dan gurih santan.",
+    "history": "Kue basah tradisional ini merupakan jejak asimilasi perantau suku Bugis di pesisir Jambi, menjadi penganan wajib dalam perayaan kenduri dan hari besar keagamaan Melayu Jambi.",
+    "tasteCharacteristics": [
+      "Pulen Kenyal",
+      "Manis Kelapa Unti",
+      "Gurih Santan"
+    ],
+    "ingredients": [
+      "Tepung Ketan Putih",
+      "Santan Hangat",
+      "Garam",
+      "Kelapa Parut Setengah Tua",
+      "Gula Merah Sisir",
+      "Daun Pandan",
+      "Daun Pisang Oles Minyak"
+    ],
+    "recipeSteps": [
+      "Masak kelapa parut bersama gula merah, daun pandan, dan sedikit air hingga matang menjadi unti kelapa yang kesat.",
+      "Campur tepung ketan, garam, dan santan hangat sedikit demi sedikit hingga menjadi adonan kalis lembut.",
+      "Ambil sedikit adonan ketan, pipihkan, beri isian unti kelapa, lalu bulatkan rapat.",
+      "Bungkus adonan dalam daun pisang yang telah diolesi minyak tipis berbentuk limas segitiga atau kerucut.",
+      "Kukus lepat selama 30-40 menit hingga matang kenyal dan harum aromatik daun pisang."
+    ],
+    "funFact": "Bentuk bungkus daun pisang yang rapat melambangkan persaudaraan dan ikatan kekeluargaan yang kokoh dalam tradisi Melayu."
+  },
+  {
+    "id": "10",
+    "name": "Pindang Patin Kuah Asam",
+    "originCity": "Palembang",
+    "city": "Palembang",
+    "originProvince": "Sumatera Selatan",
+    "province": "Sumatera Selatan",
+    "islandRegion": "Sumatera",
+    "category": "Makanan Berat",
+    "imagePath": "assets/images/WhatsApp Image 2026-10-30 at 19.21.32.jpeg",
+    "rating": 4.8,
+    "description": "Sup ikan patin segar berkuah kuning bening asam pedas segar dari perasan nanas madu dan daun kemangi.",
+    "history": "Pindang Patin lahir dari kekayaan perairan Sungai Musi yang membentang di Sumatera Selatan, memadukan ikan air tawar kaya lemak dengan rempah asam aromatik penawar bau amis.",
+    "tasteCharacteristics": [
+      "Asam Nanas Segar",
+      "Gurih Ikan Lembut",
+      "Pedas Wangi Kemangi"
+    ],
+    "ingredients": [
+      "Ikan Patin Segar",
+      "Nanas Madu Potong",
+      "Belimbing Wuluh",
+      "Kunyit Bakar",
+      "Serai",
+      "Lengkuas",
+      "Daun Kemangi",
+      "Cabai Rawit Utuh",
+      "Terasi Bakar Sedikit"
+    ],
+    "recipeSteps": [
+      "Potong ikan patin segar, cuci bersih lalu lumuri air jeruk nipis untuk mengurangi lendir alami.",
+      "Rebus air bersama bumbu rempah iris (kunyit, bawang, serai, lengkuas) dan terasi hingga harum.",
+      "Masukkan potongan ikan patin, potongan nanas madu, dan belimbing wuluh ke dalam kuah mendidih.",
+      "Bumbui dengan garam, gula, dan cabai rawit utuh, masak hingga ikan matang lembut.",
+      "Matikan api, masukkan daun kemangi segar, dan sajikan pindang hangat bersama nasi putih."
+    ],
+    "funFact": "Penggunaan nanas madu dalam pindang patin berfungsi ganda: memberikan asam manis alami dan melembutkan tekstur daging ikan."
+  },
+  {
+    "id": "11",
+    "name": "Martabak HAR Kari",
+    "originCity": "Pangkal Pinang",
+    "city": "Pangkal Pinang",
+    "originProvince": "Bangka Belitung",
+    "province": "Bangka Belitung",
+    "islandRegion": "Sumatera",
+    "category": "Jajanan Khas",
+    "imagePath": "assets/images/WhatsApp Image 2026-10-30 at 19.23.22.jpeg",
+    "rating": 4.8,
+    "description": "Martabak telur renyah khas keturunan India-Palembang yang disajikan bersama kuah kari kentang kental dan cabai rawit.",
+    "history": "Dipelopori oleh Haji Abdul Rozak (HAR), saudagar keturunan India di Palembang dan Bangka Belitung pada tahun 1947, menjadi sajian legendaris perpaduan roti prata dan kari rempah.",
+    "tasteCharacteristics": [
+      "Renyah Kulit Luar",
+      "Gurih Telur",
+      "Kental Kari Rempah"
+    ],
+    "ingredients": [
+      "Tepung Terigu Protein Tinggi",
+      "Telur Bebek / Ayam",
+      "Minyak Samin",
+      "Daging Sapi Cincang",
+      "Kentang Potong Dadu",
+      "Bumbu Kari Bubuk",
+      "Santan",
+      "Kecap Asin Cabai Rawit"
+    ],
+    "recipeSteps": [
+      "Uleni adonan tepung terigu hingga elastis dan rendam dalam minyak kelapa selama 1-2 jam.",
+      "Pipihkan adonan kulit hingga tipis transparan di atas wajan martabak datar panas berminyak samin.",
+      "Pecahkan telur bebek langsung di tengah adonan kulit, lipat segi empat menyerupai amplop.",
+      "Goreng martabak hingga renyah garing berwarna kuning keemasan di kedua sisinya.",
+      "Sajikan potongan martabak renyah disiram kuah kari kentang kental dan cocolan kecap asin rawit."
+    ],
+    "funFact": "Ciri khas Martabak HAR adalah telurnya diceplok langsung di dalam lembaran kulit tanpa dicampur daun bawang atau daging di adonannya."
+  },
+  {
+    "id": "12",
+    "name": "Serabi Kinca Solo",
+    "originCity": "Surakarta",
+    "city": "Surakarta",
+    "originProvince": "Jawa Tengah",
+    "province": "Jawa Tengah",
+    "islandRegion": "Jawa",
+    "category": "Kue Tradisional",
+    "imagePath": "assets/images/WhatsApp Image 2026-10-30 at 19.25.05.jpeg",
+    "rating": 4.8,
+    "description": "Kue lembut berbasis tepung beras dan santan dengan pinggiran renyah gurih disiram kuah kinca gula kelapa.",
+    "history": "Serabi Solo telah menjadi bagian dari jamuan bangsawan Keraton Kasunanan Surakarta sejak abad ke-18, dimasak dalam wajan tanah liat kecil berbahan bakar arang kayu.",
+    "tasteCharacteristics": [
+      "Manis Gurih Legit",
+      "Tengah Lembut Meleleh",
+      "Pinggiran Renyah Kering"
+    ],
+    "ingredients": [
+      "Tepung Beras Kualitas Tinggi",
+      "Santan Kelapa Kental",
+      "Gula Pasir",
+      "Ragi Instan",
+      "Garam",
+      "Pandan Wangi",
+      "Gula Kelapa / Jawa untuk Kinca"
+    ],
+    "recipeSteps": [
+      "Campur tepung beras, ragi, gula, dan santan cair hangat, diamkan adonan selama 1 jam hingga mengembang.",
+      "Panaskan wajan tanah liat kecil (cobek) yang telah diolesi minyak kelapa tipis.",
+      "Tuangkan satu sendok sayur adonan, tekan bagian tengahnya agar adonan merambat ke pinggir membentuk kerak tipis.",
+      "Tutup wajan dan masak dengan api kecil hingga bagian tengah matang bersarang dan pinggiran renyah kecokelatan.",
+      "Masak gula kelapa bersama santan dan pandan untuk kuah kinca manis gurih pelengkap serabi."
+    ],
+    "funFact": "Memasak serabi di wajan tanah liat arang memberikan aroma sangit khas yang tidak dapat ditiru oleh wajan teflon modern."
+  },
+  {
+    "id": "13",
+    "name": "Lumpia Goreng Semarang",
+    "originCity": "Semarang",
+    "city": "Semarang",
+    "originProvince": "Jawa Tengah",
+    "province": "Jawa Tengah",
+    "islandRegion": "Jawa",
+    "category": "Jajanan Khas",
+    "imagePath": "assets/images/WhatsApp Image 2026-10-30 at 19.27.02.jpeg",
+    "rating": 4.9,
+    "description": "Kulit lumpia garing renyah berisi rebung manis gurih, udang cincang, dan telur disajikan dengan saus kental bawang.",
+    "history": "Lumpia Semarang tercipta pada akhir abad ke-19 dari pernikahan perantau Tionghoa Tjoa Thay Joe dengan perempuan Jawa Mbok Wasih, memadukan rebung gurih Jawa dengan lumpia Tiongkok.",
+    "tasteCharacteristics": [
+      "Renyah Garing",
+      "Manis Gurih Rebung",
+      "Aroma Udang Segar"
+    ],
+    "ingredients": [
+      "Kulit Lumpia Tipis",
+      "Rebung Muda Rebus Iris Tipis",
+      "Daging Udang Cincang",
+      "Daging Ayam Cincang",
+      "Telur Ayam Orak-arik",
+      "Bawang Putih Halus",
+      "Kecap Manis",
+      "Gula Merah",
+      "Tepung Tapioka untuk Saus"
+    ],
+    "recipeSteps": [
+      "Tumis bawang putih hingga harum, masukkan daging ayam, udang, dan telur orak-arik.",
+      "Masukkan irisan rebung rebus, bumbui dengan kecap manis, garam, dan lada, masak hingga bumbu meresap dan kesat.",
+      "Ambil selembar kulit lumpia, letakkan isian rebung gurih di atasnya, gulung padat dan rekatkan dengan larutan tepung.",
+      "Goreng lumpia dalam minyak panas terendam (deep-fry) hingga berwarna kuning keemasan renyah.",
+      "Sajikan hangat bersama saus kental manis bawang putih, daun bawang segar, dan cabai rawit hijau."
+    ],
+    "funFact": "Rebung untuk lumpia Semarang asli harus direbus berulang kali dengan rempah khusus agar aroma langu alaminya hilang sepenuhnya."
+  },
+  {
+    "id": "14",
+    "name": "Rawon Daging Kluwek",
+    "originCity": "Surabaya",
+    "city": "Surabaya",
+    "originProvince": "Jawa Timur",
+    "province": "Jawa Timur",
+    "islandRegion": "Jawa",
+    "category": "Makanan Berat",
+    "imagePath": "assets/images/WhatsApp Image 2026-10-30 at 19.29.22.jpeg",
+    "rating": 4.9,
+    "description": "Sup daging sapi berkuah hitam pekat legendaris dari buah kluwek, disajikan dengan kecambah pendek dan telur asin.",
+    "history": "Tercatat dalam Prasasti Taji tahun 901 Masehi era Kerajaan Medang Mataram Kuno dengan nama 'Rarawwan', menjadikannya salah satu hidangan tertua yang masih lestari di Nusantara.",
+    "tasteCharacteristics": [
+      "Gurih Pekat Berkaldu",
+      "Earthy Kluwek Mantap",
+      "Segar Sambal Terasi"
+    ],
+    "ingredients": [
+      "Daging Sapi Sandung Lamur (Brisket)",
+      "Buah Kluwek Matang Hitam",
+      "Bawang Merah & Putih",
+      "Ketumbar",
+      "Kunyit",
+      "Serai",
+      "Daun Jeruk Purut",
+      "Tauge Pendek Segar",
+      "Telur Bebek Asin"
+    ],
+    "recipeSteps": [
+      "Pecahkan buah kluwek, ambil daging hitamnya dan rendam dalam air hangat, lalu haluskan bersama bumbu rempah.",
+      "Rebus daging sapi sandung lamur dalam air hingga empuk, lalu potong dadu sedang dan saring kaldunya.",
+      "Tumis bumbu halus kluwek bersama serai dan daun jeruk purut hingga harum dan matang sempurna.",
+      "Masukkan tumisan bumbu ke dalam panci kaldu daging mendidih, masak dengan api kecil agar bumbu meresap ke dalam daging.",
+      "Sajikan rawon panas bertabur tauge pendek mentah, telur asin masir, sambal terasi, dan kerupuk udang."
+    ],
+    "funFact": "Kluwek yang digunakan harus difermentasi terlebih dahulu; kluwek muda beracun karena mengandung asam sianida alami."
+  },
+  {
+    "id": "15",
+    "name": "Gudeg Komplit Jogja",
+    "originCity": "Yogyakarta",
+    "city": "Yogyakarta",
+    "originProvince": "DI Yogyakarta",
+    "province": "DI Yogyakarta",
+    "islandRegion": "Jawa",
+    "category": "Makanan Berat",
+    "imagePath": "assets/images/WhatsApp Image 2026-10-30 at 19.31.50.jpeg",
+    "rating": 4.9,
+    "description": "Nangka muda yang dimasak perlahan berjam-jam dengan santan dan gula aren, disajikan dengan krecek pedas dan opor ayam.",
+    "history": "Lahir pada masa pembabatan hutan Mentaok untuk pembangunan Keraton Mataram Islam pada abad ke-16, ketika prajurit memasak buah nangka muda melimpah dalam kawah besar beralaskan daun jati.",
+    "tasteCharacteristics": [
+      "Manis Legit Lembut",
+      "Gurih Santan Kelapa",
+      "Pedas Gurih Krecek"
+    ],
+    "ingredients": [
+      "Nangka Muda (Gori) Cacah",
+      "Gula Aren Merah Asli",
+      "Santan Kelapa Tua",
+      "Daun Jati untuk Pewarna Alami",
+      "Bawang Merah & Putih",
+      "Ketumbar",
+      "Lengkuas",
+      "Daun Salam",
+      "Sambal Goreng Krecek Pelengkap"
+    ],
+    "recipeSteps": [
+      "Alasi dasar panci kuali dengan lembaran daun jati segar untuk memberikan rona kemerahan alami pada gudeg.",
+      "Susun nangka muda cacah, bumbu halus (bawang, ketumbar, kemiri), daun salam, lengkuas, dan gula aren tebal.",
+      "Tuangkan santan kelapa secara bertahap hingga seluruh nangka terendam.",
+      "Masak dengan api sangat kecil selama 8-12 jam hingga kuah santan mengering dan nangka berubah lembut manis pekat.",
+      "Sajikan gudeg kering bersama opor ayam kampung, telur pindang cokelat, sambal krecek pedas, dan kuah areh santan."
+    ],
+    "funFact": "Warna cokelat kemerahan gudeg tradisional berasal dari tanin alami daun jati yang ikut direbus bersama nangka muda."
+  },
+  {
+    "id": "16",
+    "name": "Ayam Betutu Khas Gianyar",
+    "originCity": "Gianyar",
+    "city": "Gianyar",
+    "originProvince": "Bali",
+    "province": "Bali",
+    "islandRegion": "Bali & NT",
+    "category": "Makanan Berat",
+    "imagePath": "assets/images/WhatsApp Image 2026-10-30 at 19.33.38.jpeg",
+    "rating": 4.9,
+    "description": "Ayam utuh yang dipanggang lambat dalam balutan bumbu base genep khas Bali yang kaya rempah dan cabai.",
+    "history": "Dahulu merupakan sajian istimewa persembahan upacara keagamaan dan jamuan raja-raja Bali di Puri Gianyar, dimasak lambat terkubur dalam sekam api arang sekam semalaman.",
+    "tasteCharacteristics": [
+      "Pedas Kuat Berani",
+      "Kaya Rempah Base Genep",
+      "Daging Empuk Lepas Tulang"
+    ],
+    "ingredients": [
+      "Ayam Kampung Utuh",
+      "Bumbu Base Genep (Lengkuas, Jahe, Kencur, Kunyit)",
+      "Bawang Merah & Putih",
+      "Cabai Rawit Merah",
+      "Terasi Bakar",
+      "Minyak Kelapa Asli (Tandusan)",
+      "Daun Singkong Isi",
+      "Pelepah Pinang / Daun Pisang Pembungkus"
+    ],
+    "recipeSteps": [
+      "Ulek kasar bumbu base genep lengkap dan campurkan dengan minyak kelapa tandusan dan perasan jeruk limau.",
+      "Tumis sebagian bumbu bersama daun singkong muda untuk isian rongga perut ayam.",
+      "Balurkan sisa bumbu base genep ke seluruh permukaan luar dan rongga dalam ayam sambil dipijat agar meresap.",
+      "Masukkan daun singkong berbumbu ke dalam perut ayam, bungkus rapat dengan daun pisang dan pelepah pinang.",
+      "Panggang atau kukus lambat selama berjam-jam hingga daging ayam sangat empuk dan bumbu meresap hingga ke tulang."
+    ],
+    "funFact": "Istilah 'Betutu' berasal dari kata 'be' yang berarti daging dan 'tutu' yang bermakna dibakar atau dipanggang dalam bungkusan daun."
+  },
+  {
+    "id": "17",
+    "name": "Ayam Taliwang Pedas",
+    "originCity": "Mataram",
+    "city": "Mataram",
+    "originProvince": "Nusa Tenggara Barat",
+    "province": "Nusa Tenggara Barat",
+    "islandRegion": "Bali & NT",
+    "category": "Makanan Berat",
+    "imagePath": "assets/images/WhatsApp Image 2026-10-30 at 19.35.38.jpeg",
+    "rating": 4.8,
+    "description": "Ayam kampung muda dibakar berlumur sambal terasi pedas khas Lombok yang menggigit selera.",
+    "history": "Berasal dari Karang Taliwang, Mataram, sajian ini diciptakan oleh juru masak pasukan Kerajaan Taliwang Sumbawa saat melakukan pendekatan damai kepada Kerajaan Selaparang Lombok.",
+    "tasteCharacteristics": [
+      "Pedas Menggigit",
+      "Aroma Terasi Khas Lombok",
+      "Smokey Arang Bakaran"
+    ],
+    "ingredients": [
+      "Ayam Kampung Muda (Pejantan)",
+      "Cabai Rawit Merah Lombok",
+      "Cabai Merah Kering",
+      "Terasi Khas Lombok Bakar",
+      "Bawang Putih & Merah",
+      "Kencur",
+      "Tomat Merah",
+      "Jeruk Limau"
+    ],
+    "recipeSteps": [
+      "Belah dada ayam kampung muda membujur, lipat sayap ke belakang dan tusuk dengan bilah bambu agar pipih.",
+      "Bakar ayam di atas bara arang batok kelapa setengah matang tanpa bumbu.",
+      "Haluskan cabai, bawang, kencur, terasi bakar, dan tomat, lalu tumis hingga matang dan berminyak.",
+      "Celupkan ayam setengah matang ke dalam bumbu pedas, lalu bakar kembali di atas bara api.",
+      "Oleskan bumbu berulang kali selama pembakaran hingga meresap dan permukaan ayam berkaramel pedas mengilap."
+    ],
+    "funFact": "Ayam Taliwang wajib menggunakan ayam kampung muda berumur sekitar 3-4 bulan agar dagingnya empuk tanpa perlu dimasak lama."
+  },
+  {
+    "id": "18",
+    "name": "Se'i Sapi Asap Timor",
+    "originCity": "Kupang",
+    "city": "Kupang",
+    "originProvince": "Nusa Tenggara Timur",
+    "province": "Nusa Tenggara Timur",
+    "islandRegion": "Bali & NT",
+    "category": "Makanan Berat",
+    "imagePath": "assets/images/WhatsApp Image 2026-10-30 at 19.37.29.jpeg",
+    "rating": 4.9,
+    "description": "Daging sapi asap tradisional menggunakan kayu kosambi yang menghasilkan aroma smokey istimewa disajikan dengan sambal lu'at.",
+    "history": "Tradisi se'i berasal dari suku Rote dan Timor di Nusa Tenggara Timur, menggunakan teknik pengasapan di atas bara daun dan kayu pohon kosambi untuk mengawetkan daging buruan.",
+    "tasteCharacteristics": [
+      "Smokey Kayu Kosambi",
+      "Gurih Asin Lembut",
+      "Asam Pedas Sambal Lu'at"
+    ],
+    "ingredients": [
+      "Daging Sapi Has Luar Iris Memanjang",
+      "Garam Halus",
+      "Sendawa Sedikit / Garam Pengawet Alami",
+      "Kayu Kosambi Kering",
+      "Daun Kosambi Segar Penutup",
+      "Sambal Lu'at (Cabai, Jeruk Nipis, Daun Sintrong)"
+    ],
+    "recipeSteps": [
+      "Iris daging sapi memanjang sekitar 2-3 cm, lumuri garam dan bumbu minimalis, diamkan beberapa jam.",
+      "Siapkan tungku pengasapan dengan bahan bakar kayu kosambi hingga menghasilkan bara asap tebal tanpa lidah api.",
+      "Gantung irisan daging sapi di atas panggangan tungku pada ketinggian sekitar 30-50 cm.",
+      "Tutup bagian atas daging dengan tumpukan daun kosambi segar untuk menjebak panas dan asap aromatik.",
+      "Asap perlahan selama beberapa jam hingga daging matang berwarna kemerahan mengilap dan beraroma harum."
+    ],
+    "funFact": "Daun dan kayu pohon kosambi (Schleichera oleosa) merupakan kunci mutlak se'i Timor yang memberikan warna merah alami dan aroma khas."
+  },
+  {
+    "id": "19",
+    "name": "Pempek Lenggang Panggang",
+    "originCity": "Palembang",
+    "city": "Palembang",
+    "originProvince": "Sumatera Selatan",
+    "province": "Sumatera Selatan",
+    "islandRegion": "Sumatera",
+    "category": "Jajanan Khas",
+    "imagePath": "assets/images/WhatsApp Image 2026-10-30 at 19.39.19.jpeg",
+    "rating": 4.7,
+    "description": "Adonan pempek yang dipanggang bersama telur bebek di atas daun pisang berbentuk mangkok berpembakaran arang.",
+    "history": "Varian pempek unik khas wong kito Palembang yang memadukan kelembutan adonan ikan tenggiri dengan telur bebek yang dikocok lepas dan dipanggang di atas wadah takir daun pisang.",
+    "tasteCharacteristics": [
+      "Harum Daun Pisang Bakar",
+      "Gurih Telur Bebek",
+      "Kenyal Lembut Ikan"
+    ],
+    "ingredients": [
+      "Adonan Pempek Ikan Tenggiri",
+      "Telur Bebek Segar",
+      "Garam",
+      "Daun Bawang Iris Halus",
+      "Daun Pisang Dibentuk Kotak Takir",
+      "Kuah Cuko Asli Palembang",
+      "Ebi Bubuk & Mentimun"
+    ],
+    "recipeSteps": [
+      "Bentuk daun pisang menjadi kotak wadah takir kecil dengan lidi di kedua ujungnya.",
+      "Kocok sebutir telur bebek bersama sejumput garam dan irisan daun bawang.",
+      "Potong-potong adonan pempek lenjer atau masukkan adonan pempek mentah ke dalam kocokan telur.",
+      "Tuangkan campuran pempek dan telur ke dalam takir daun pisang.",
+      "Panggang di atas bara api arang sedang sambil dibolak-balik hingga telur mengembang matang padat dan daun pisang kecokelatan harum."
+    ],
+    "funFact": "Memanggang dalam takir daun pisang memberikan aroma sangit harum yang menyatu dengan kelezatan telur bebek masir."
+  },
+  {
+    "id": "20",
+    "name": "Soto Banjar Limau Kuit",
+    "originCity": "Banjarmasin",
+    "city": "Banjarmasin",
+    "originProvince": "Kalimantan Selatan",
+    "province": "Kalimantan Selatan",
+    "islandRegion": "Kalimantan",
+    "category": "Makanan Berat",
+    "imagePath": "assets/images/WhatsApp Image 2026-10-30 at 19.40.31.jpeg",
+    "rating": 4.8,
+    "description": "Soto ayam berkuah bening harum kayu manis dan cengkeh disajikan bersama perkedel singkong dan jeruk limau kuit.",
+    "history": "Diciptakan oleh masyarakat suku Banjar di pesisir Sungai Barito, dipengaruhi oleh saudagar rempah Tiongkok, Arab, dan Belanda yang berlabuh di pelabuhan Banjarmasin kuno.",
+    "tasteCharacteristics": [
+      "Harum Rempah Kayu Manis",
+      "Gurih Kaldu Ayam",
+      "Segar Asam Limau Kuit"
+    ],
+    "ingredients": [
+      "Ayam Kampung Rebus Suwir",
+      "Kayu Manis Batang",
+      "Cengkeh",
+      "Kapulaga",
+      "Pala Bubuk",
+      "Bawang Merah & Putih",
+      "Ketupat Banjar",
+      "Perkedel Singkong / Kentang",
+      "Jeruk Limau Kuit Khas Banjar"
+    ],
+    "recipeSteps": [
+      "Rebus ayam kampung bersama rempah utuh (kayu manis, kapulaga, cengkeh) hingga menghasilkan kaldu ayam gurih harum.",
+      "Haluskan bumbu bawang merah, bawang putih, kemiri, dan pala, lalu tumis hingga harum matang.",
+      "Masukkan tumisan bumbu ke dalam air rebusan kaldu ayam mendidih, tambahkan sedikit susu evaporasi atau telur kocok agar kuah gurih berpadu.",
+      "Susun potongan ketupat, suwiran ayam kampung, sohun, dan perkedel singkong di dalam mangkuk saji.",
+      "Siramkan kuah soto panas mendidih dan beri perasan air jeruk limau kuit yang harum segar."
+    ],
+    "funFact": "Jeruk limau kuit (Citrus hystrix varian lokal Banjar) memiliki aroma harum khas yang menjadi identitas pembeda Soto Banjar dari soto daerah lain."
+  },
+  {
+    "id": "21",
+    "name": "Ayam Panggang Bumbu Pontianak",
+    "originCity": "Pontianak",
+    "city": "Pontianak",
+    "originProvince": "Kalimantan Barat",
+    "province": "Kalimantan Barat",
+    "islandRegion": "Kalimantan",
+    "category": "Makanan Berat",
+    "imagePath": "assets/images/WhatsApp Image 2026-10-30 at 19.44.37.jpeg",
+    "rating": 4.8,
+    "description": "Ayam bakar kecap rempah dengan aroma asap wangi dan siraman sambal terasi asam limau khas pesisir Kapuas.",
+    "history": "Warisan kuliner Melayu Pontianak di muara Sungai Kapuas, memadukan tradisi memanggang daging ayam berlumur bumbu rempah aromatik manis gurih kecap lokal fermentasi tradisional.",
+    "tasteCharacteristics": [
+      "Manis Gurih Karamel",
+      "Aroma Asap Kayu Bakar",
+      "Pedas Sambal Jeruk Sambas"
+    ],
+    "ingredients": [
+      "Ayam Kampung Utuh Belah Bekakak",
+      "Kecap Manis Khas Pontianak",
+      "Bawang Merah & Putih",
+      "Ketumbar Sangrai",
+      "Jahe",
+      "Madu Hutan Liar",
+      "Jeruk Sambas / Limau",
+      "Minyak Kelapa"
+    ],
+    "recipeSteps": [
+      "Haluskan bawang merah, bawang putih, ketumbar, jahe, dan sedikit garam.",
+      "Ungkep ayam bersama bumbu halus, kecap manis lokal, dan sedikit air hingga bumbu meresap dan ayam setengah empuk.",
+      "Siapkan bara arang tempurung kelapa yang panas membara merata.",
+      "Panggang ayam di atas bara sambil diolesi campuran sisa bumbu ungkep, kecap manis, dan madu hutan.",
+      "Bakar hingga permukaan ayam terkaramelisasi kecokelatan mengilap dan beraroma smokey wangi."
+    ],
+    "funFact": "Perpaduan madu hutan Kalimantan Barat dan kecap lokal menghasilkan lapisan karamel renyah mengilap pada kulit ayam."
+  },
+  {
+    "id": "22",
+    "name": "Sayur Asam Ikan Baung Banjar",
+    "originCity": "Banjarmasin",
+    "city": "Banjarmasin",
+    "originProvince": "Kalimantan Selatan",
+    "province": "Kalimantan Selatan",
+    "islandRegion": "Kalimantan",
+    "category": "Makanan Berat",
+    "imagePath": "assets/images/WhatsApp Image 2026-10-30 at 19.47.56.jpeg",
+    "rating": 4.7,
+    "description": "Sup ikan sungai baung berkuah kuning asam segar dengan potongan rebung, kacang panjang, dan tomat hijau.",
+    "history": "Ikan baung merupakan ikan air tawar predator air tenang di aliran Sungai Barito dan Martapura yang digemari warga Banjar karena dagingnya tebal, putih lembut, dan tanpa duri halus.",
+    "tasteCharacteristics": [
+      "Asam Kuning Segar",
+      "Daging Baung Lembut Manis",
+      "Renyah Rebung Muda"
+    ],
+    "ingredients": [
+      "Ikan Baung Sungai Segar",
+      "Rebung Asam / Manis Iris Tipis",
+      "Kacang Panjang",
+      "Tomat Hijau",
+      "Kunyit",
+      "Serai",
+      "Lengkuas",
+      "Asam Kamal / Asam Jawa",
+      "Cabai Hijau Besar"
+    ],
+    "recipeSteps": [
+      "Bersihkan ikan baung, potong beberapa bagian dan lumuri garam serta jeruk nipis.",
+      "Rebus air bersama kunyit bakar memar, serai, lengkuas, dan asam kamal hingga mendidih kuning bening.",
+      "Masukkan potongan rebung muda dan kacang panjang, masak hingga sayuran setengah empuk.",
+      "Masukkan potongan ikan baung dan irisan tomat hijau, masak sebentar agar daging ikan tetap lembut utuh.",
+      "Bumbui dengan garam dan sedikit gula pasir, angkat dan nikmati selagi hangat bersama nasi pulen."
+    ],
+    "funFact": "Sayur asam khas Banjar memiliki ciri khas warna kuning kunyit yang mencolok dan penggunaan rebung serta asam kamal lokal."
+  },
+  {
+    "id": "23",
+    "name": "Kepiting Saus Padang Makassar",
+    "originCity": "Makassar",
+    "city": "Makassar",
+    "originProvince": "Sulawesi Selatan",
+    "province": "Sulawesi Selatan",
+    "islandRegion": "Sulawesi",
+    "category": "Seafood",
+    "imagePath": "assets/images/WhatsApp Image 2026-10-30 at 19.54.08.jpeg",
+    "rating": 4.9,
+    "description": "Kepiting bakau segar berlumur saus tiram pedas manis gurih bertabur daun ketumbar segar.",
+    "history": "Pesisir Selat Makassar terkenal sebagai habitat kepiting bakau berdaging padat manis; sajian ini menjadi primadona warung kuliner bahari di Pantai Losari sejak puluhan tahun lalu.",
+    "tasteCharacteristics": [
+      "Pedas Menggelegar",
+      "Manis Gurih Saus Telur",
+      "Daging Kepiting Manis Alami"
+    ],
+    "ingredients": [
+      "Kepiting Bakau Jantan Hidup Segar",
+      "Cabai Merah Keriting & Rawit",
+      "Saus Tiram",
+      "Saus Tomat & Cabai",
+      "Telur Ayam Kocok Lepas",
+      "Bawang Bombai",
+      "Bawang Putih",
+      "Jahe Iris",
+      "Daun Bawang"
+    ],
+    "recipeSteps": [
+      "Bersihkan kepiting bakau, belah menjadi dua bagian dan memarkan capitnya agar bumbu mudah meresap.",
+      "Kukus atau goreng kepiting sebentar hingga cangkangnya berubah menjadi merah oranye cerah.",
+      "Tumis bawang bombai, bawang putih, jahe, dan cabai halus hingga harum wangi.",
+      "Masukkan saus tiram, saus sambal, saus tomat, dan sedikit air kaldu, aduk hingga mendidih mengental.",
+      "Masukkan kepiting, tuang telur kocok perlahan sambil diaduk membentuk serat pita gurih menyelimuti cangkang kepiting."
+    ],
+    "funFact": "Kepiting bakau liar dari hutan bakau Sulawesi Selatan terkenal memiliki cangkang keras dengan daging yang sangat padat dan manis alami."
+  },
+  {
+    "id": "24",
+    "name": "Bubur Tinutuan Manado",
+    "originCity": "Manado",
+    "city": "Manado",
+    "originProvince": "Sulawesi Utara",
+    "province": "Sulawesi Utara",
+    "islandRegion": "Sulawesi",
+    "category": "Makanan Berat",
+    "imagePath": "assets/images/WhatsApp Image 2026-10-30 at 19.58.42.jpeg",
+    "rating": 4.8,
+    "description": "Bubur labu kuning dan beras dipadukan aneka sayuran hijau (kangkung, kemangi, jagung manis) beraroma sangat segar.",
+    "history": "Lahir pada masa krisis pangan era kolonial di tanah Minahasa, masyarakat meramu beras sedikit dengan labu kuning, singkong, dan beragam sayuran liar pegunungan menjadi santapan bergizi tinggi.",
+    "tasteCharacteristics": [
+      "Manis Gurih Alami Sayuran",
+      "Harum Kemangi Semerbak",
+      "Segar Sambal Roa"
+    ],
+    "ingredients": [
+      "Beras Putih",
+      "Labu Kuning (Sambiki) Kukus Halus",
+      "Ubi Jalar Kuning Potong Dadu",
+      "Jagung Manis Pipil",
+      "Kangkung Segar",
+      "Bayam",
+      "Daun Kemangi Banyak",
+      "Sambal Ikan Roa Asap Pelengkap"
+    ],
+    "recipeSteps": [
+      "Rebus beras bersama air hingga menjadi bubur encer yang lembut.",
+      "Masukkan potongan ubi jalar, jagung pipil, dan labu kuning yang telah dilumatkan hingga kuah bubur berwarna kuning keemasan.",
+      "Aduk bubur secara teratur dengan api kecil hingga teksturnya mengental lembut merata.",
+      "Masukkan sayuran hijau (kangkung, bayam) sesaat sebelum matang agar warnanya tetap hijau segar.",
+      "Tambahkan daun kemangi melimpah, angkat dan sajikan hangat bersama ikan asin goreng dan sambal roa pedas."
+    ],
+    "funFact": "Tinutuan merupakan sajian 100% vegetarian alami kaya serat yang menjadi sarapan wajib masyarakat Manado setiap pagi."
+  },
+  {
+    "id": "25",
+    "name": "Binte Biluhuta (Sup Jagung)",
+    "originCity": "Gorontalo",
+    "city": "Gorontalo",
+    "originProvince": "Gorontalo",
+    "province": "Gorontalo",
+    "islandRegion": "Sulawesi",
+    "category": "Makanan Tradisional",
+    "imagePath": "assets/images/WhatsApp Image 2026-10-30 at 20.00.35.jpeg",
+    "rating": 4.7,
+    "description": "Sup jagung pulut khas Gorontalo berkuah asam belimbing wuluh bertabur suwiran ikan cakalang asap dan daun kemangi.",
+    "history": "Secara harfiah berarti 'jagung yang disiram', sajian ini merupakan simbol perdamaian diplomasi antarkerajaan di jazirah Teluk Tomini pada abad ke-15.",
+    "tasteCharacteristics": [
+      "Manis Jagung Manis",
+      "Asam Belimbing Wuluh Segar",
+      "Gurih Ikan Cakalang Asap"
+    ],
+    "ingredients": [
+      "Jagung Pulut Putih / Manis Pipil",
+      "Ikan Cakalang Asap Suwir",
+      "Udang Kupas Kecil",
+      "Kelapa Parut Muda Sangrai",
+      "Belimbing Wuluh Iris",
+      "Daun Kemangi",
+      "Bawang Merah & Cabai Rawit",
+      "Jeruk Nipis"
+    ],
+    "recipeSteps": [
+      "Rebus jagung manis pipil dalam air mendidih hingga empuk dan mengeluarkan kaldu manis alami.",
+      "Masukkan irisan bawang merah, cabai rawit, dan belimbing wuluh ke dalam rebusan jagung.",
+      "Tambahkan suwiran ikan cakalang asap dan udang segar, masak hingga aroma kuah harum gurih.",
+      "Bumbui dengan garam dan sedikit parutan kelapa muda sangrai untuk sensasi gurih lembut.",
+      "Masukkan daun kemangi dan perasan jeruk nipis sesaat sebelum diangkat, sajikan hangat berkuah bening."
+    ],
+    "funFact": "Binte Biluhuta diyakini memiliki filosofi mempererat persaudaraan karena bahan-bahannya yang dipadukan saling melengkapi rasa."
+  },
+  {
+    "id": "26",
+    "name": "Lawar Sayur & Daging Bali",
+    "originCity": "Denpasar",
+    "city": "Denpasar",
+    "originProvince": "Bali",
+    "province": "Bali",
+    "islandRegion": "Bali & NT",
+    "category": "Makanan Tradisional",
+    "imagePath": "assets/images/WhatsApp Image 2026-10-30 at 20.02.46.jpeg",
+    "rating": 4.8,
+    "description": "Campuran sayuran kacang panjang, parutan kelapa bakar, bumbu base genep, dan rempah harum khas Pulau Dewata.",
+    "history": "Lawar adalah hidangan sakral persembahan yadnya di Bali yang merefleksikan konsep keseimbangan kosmos Hindu Dharma, memadukan warna merah, putih, kuning, dan hitam.",
+    "tasteCharacteristics": [
+      "Gurih Kelapa Bakar",
+      "Kaya Rempah Base Wangi",
+      "Renyah Segar Kacang Panjang"
+    ],
+    "ingredients": [
+      "Kacang Panjang Iris Halus Rebus Singkat",
+      "Daging Ayam / Sapi Cincang Matang",
+      "Kelapa Parut Setengah Tua Dibakar Harum",
+      "Bumbu Base Genep Lengkap",
+      "Bawang Goreng Krispi",
+      "Minyak Kelapa Tandusan Asli",
+      "Terasi Bakar & Jeruk Limau"
+    ],
+    "recipeSteps": [
+      "Iris kacang panjang sangat tipis (sekitar 2 mm), rebus sebentar dalam air mendidih lalu tiriskan segera.",
+      "Panggang parutan kelapa di atas wajan tanpa minyak hingga beraroma wangi harum kecokelatan.",
+      "Tumis bumbu base genep Bali dengan minyak kelapa tandusan hingga matang berminyak.",
+      "Campurkan kacang panjang rebus, cincangan daging matang, kelapa bakar, dan bumbu base genep dalam baskom besar.",
+      "Uleni perlahan dengan tangan hingga bumbu tercampur rata, beri perasan jeruk limau dan taburan bawang goreng."
+    ],
+    "funFact": "Lawar putih menggunakan kelapa parut dan daging ayam tanpa darah, menjadikannya pilihan universal yang disukai semua kalangan."
+  },
+  {
+    "id": "27",
+    "name": "Sop Konro Bakar Iga",
+    "originCity": "Makassar",
+    "city": "Makassar",
+    "originProvince": "Sulawesi Selatan",
+    "province": "Sulawesi Selatan",
+    "islandRegion": "Sulawesi",
+    "category": "Makanan Berat",
+    "imagePath": "assets/images/WhatsApp Image 2026-10-30 at 20.05.01.jpeg",
+    "rating": 4.9,
+    "description": "Iga sapi jumbo berkuah rempah pekat kluwek dan kayu manis dengan bumbu kacang gurih khas Bugis Makassar.",
+    "history": "Konro merupakan kuliner pusaka suku Bugis Makassar sejak abad ke-17; varian konro bakar dipopulerkan di Jalan Gunung Bawakaraeng Makassar dengan siraman bumbu kacang gurih.",
+    "tasteCharacteristics": [
+      "Smokey Iga Bakar Empuk",
+      "Kuah Rempah Kluwek Hangat",
+      "Manis Gurih Saus Kacang"
+    ],
+    "ingredients": [
+      "Iga Sapi Jumbo Potong Panjang",
+      "Kluwek Hitam Matang",
+      "Kayu Manis Batang",
+      "Cengkeh",
+      "Pala",
+      "Ketumbar",
+      "Kacang Tanah Goreng Giling Halus",
+      "Kecap Manis",
+      "Bawang Merah & Putih"
+    ],
+    "recipeSteps": [
+      "Rebus iga sapi bersama rempah utuh (kayu manis, cengkeh, kapulaga) hingga empuk lepas tulang.",
+      "Haluskan bumbu rempah bersama kluwek hitam, lalu masukkan ke dalam panci kuah kaldu iga hingga kuah berwarna cokelat tua pekat.",
+      "Angkat iga sapi empuk dari kuah, lumuri dengan campuran bumbu kacang halus dan kecap manis.",
+      "Bakar iga di atas bara arang batok kelapa hingga tercium aroma karamel asap yang harum.",
+      "Sajikan konro bakar di piring terpisah disiram saus kacang gurih, ditemani semangkuk kuah kaldu konro panas berempah."
+    ],
+    "funFact": "Kuah sop konro menggunakan campuran buah kluwek dan kayu manis yang memberikan warna gelap dan sensasi kehangatan tubuh."
+  },
+  {
+    "id": "28",
+    "name": "Coto Makassar Sapi",
+    "originCity": "Makassar",
+    "city": "Makassar",
+    "originProvince": "Sulawesi Selatan",
+    "province": "Sulawesi Selatan",
+    "islandRegion": "Sulawesi",
+    "category": "Makanan Berat",
+    "imagePath": "assets/images/WhatsApp Image 2026-10-30 at 20.09.08.jpeg",
+    "rating": 4.9,
+    "description": "Sup daging dan jeroan sapi berkuah kental dari kacang tanah sangrai dan aneka rempah wangi disajikan bersama ketupat daun pandan.",
+    "history": "Telah disajikan di istana Kerajaan Gowa-Tallo sejak abad ke-16, diracik menggunakan 40 jenis rempah tradisional Nusantara yang dikenal dengan sebutan 'Rampa Patangpulo'.",
+    "tasteCharacteristics": [
+      "Kuah Kental Kacang Sangrai",
+      "Gurih Kaya Rempah Rampa",
+      "Segar Jeruk Nipis Sambal Taoco"
+    ],
+    "ingredients": [
+      "Daging Sapi Pilihan & Babat",
+      "Kacang Tanah Kupas Sangrai Halus",
+      "Air Cucian Beras Pertama (Tajin)",
+      "Serai Memar",
+      "Lengkuas",
+      "Ketumbar Sangrai",
+      "Jintan",
+      "Bawang Merah & Putih",
+      "Ketupat Daun Pandan"
+    ],
+    "recipeSteps": [
+      "Rebus daging sapi dan jeroan dalam air cucian beras (air tajin) bersama serai dan lengkuas hingga empuk.",
+      "Haluskan bumbu rempah (ketumbar, jintan, bawang, jahe) lalu tumis hingga matang harum berminyak.",
+      "Masukkan tumisan bumbu dan bubuk kacang tanah sangrai halus ke dalam kuah kaldu daging mendidih.",
+      "Aduk perlahan hingga kuah mengental kecokelatan dan beraroma gurih wangi rempah.",
+      "Potong daging sapi ke dalam mangkuk tanah liat kecil, siram kuah coto mendidih, beri daun bawang, bawang goreng, dan perasan jeruk nipis."
+    ],
+    "funFact": "Penggunaan air tajin (cucian beras putih) dan kacang tanah sangrai adalah rahasia kekentalan alami kuah Coto Makassar tanpa santan."
+  },
+  {
+    "id": "29",
+    "name": "Papeda & Ikan Kuah Kuning",
+    "originCity": "Ambon",
+    "city": "Ambon",
+    "originProvince": "Maluku",
+    "province": "Maluku",
+    "islandRegion": "Maluku & Papua",
+    "category": "Makanan Tradisional",
+    "imagePath": "assets/images/WhatsApp Image 2026-10-30 at 20.12.35.jpeg",
+    "rating": 4.8,
+    "description": "Bubur sagu kenyal bening bertekstur lembut dinikmati bersama kuah kuning ikan tuna berempah kunyit dan cabai rawit.",
+    "history": "Makanan pokok pusaka masyarakat adat pesisir Maluku dan Papua selama ribuan tahun, memanfaatkan pohon sagu sebagai sumber karbohidrat utama penjaga ketahanan pangan bumi timur.",
+    "tasteCharacteristics": [
+      "Tekstur Kenyal Lembut Unik",
+      "Asam Pedas Kuah Kuning",
+      "Ikan Laut Segar Manis"
+    ],
+    "ingredients": [
+      "Tepung Sagu Murni Asli (Sagu Basah)",
+      "Air Mendidih Panas",
+      "Ikan Tuna / Tongkol Segar",
+      "Kunyit Bakar Halus",
+      "Bawang Merah & Putih",
+      "Serai & Daun Kemangi",
+      "Air Jeruk Nipis",
+      "Cabai Rawit Utuh"
+    ],
+    "recipeSteps": [
+      "Larutkan tepung sagu basah dengan sedikit air dingin dan perasan jeruk nipis di dalam baskom gerabah.",
+      "Siramkan air mendidih panas bersuhu 100°C secara perlahan sambil diaduk memutar cepat hingga adonan berubah bening kenyal transparan.",
+      "Untuk kuah kuning: tumis bumbu kunyit, bawang, dan serai hingga wangi, lalu tuang air kaldu mendidih.",
+      "Masukkan potongan ikan tuna segar dan cabai rawit utuh, masak hingga ikan matang dan bumbu meresap gurih asam.",
+      "Gulung papeda kenyal menggunakan dua bilah sumpit kayu (gata-gata), tuang ke piring dan siram kuah kuning hangat melimpah."
+    ],
+    "funFact": "Menyantap papeda tidak dikunyah melainkan langsung dihirup dan ditelan bersama kuah kuning asam segar yang melumasi teksturnya."
+  },
+  {
+    "id": "30",
+    "name": "Ikan Tongkol Bakar Manokwari",
+    "originCity": "Manokwari",
+    "city": "Manokwari",
+    "originProvince": "Papua Barat",
+    "province": "Papua Barat",
+    "islandRegion": "Maluku & Papua",
+    "category": "Seafood",
+    "imagePath": "assets/images/WhatsApp Image 2026-10-30 at 20.16.33.jpeg",
+    "rating": 4.8,
+    "description": "Ikan tongkol segar yang dibakar di atas bara arang kayu dengan olesan sambal giling mentah pedas khas tanah Papua.",
+    "history": "Kuliner pesisir Teluk Doreri Manokwari yang mengandalkan kesegaran ikan laut tangkapan nelayan tradisional tanpa bumbu tumis rumit, disajikan bersama sambal cabai mentah tumbuk kasar.",
+    "tasteCharacteristics": [
+      "Smokey Bara Arang Asli",
+      "Manis Alami Ikan Laut",
+      "Pedas Kasar Sambal Mentah"
+    ],
+    "ingredients": [
+      "Ikan Tongkol Karang Segar",
+      "Cabai Rawit Merah Papua",
+      "Bawang Merah Iris Kasar",
+      "Garam Kasar Laut",
+      "Jeruk Nipis Peras",
+      "Minyak Kelapa Sedikit untuk Bakaran"
+    ],
+    "recipeSteps": [
+      "Bersihkan ikan tongkol segar, kerat kedua sisi badannya dan lumuri air jeruk nipis serta garam laut.",
+      "Siapkan bara arang kayu mangrove yang menghasilkan panas tinggi dan aroma arang alami.",
+      "Bakar ikan tongkol di atas pemanggang kawat sambil sesekali diolesi minyak kelapa murni hingga kedua sisinya matang merata.",
+      "Ulek kasar cabai rawit merah, bawang merah, garam, dan perasan jeruk nipis melimpah tanpa dimasak (sambal mentah).",
+      "Siramkan sambal mentah segar ke atas ikan tongkol bakar yang masih mengepul panas."
+    ],
+    "funFact": "Ciri khas ikan bakar Manokwari terletak pada sambal mentahnya yang diulek kasar tanpa bawang putih atau terasi sehingga rasa pedasnya murni menyengat."
+  },
+  {
+    "id": "31",
+    "name": "Kue Lontar Susu Kenari",
+    "originCity": "Jayapura",
+    "city": "Jayapura",
+    "originProvince": "Papua",
+    "province": "Papua",
+    "islandRegion": "Maluku & Papua",
+    "category": "Kue Tradisional",
+    "imagePath": "assets/images/WhatsApp Image 2026-10-30 at 20.17.56.jpeg",
+    "rating": 4.8,
+    "description": "Pie susu bertekstur custard manis lembut berbalut kulit pastry renyah mentega warisan era kolonial di Papua.",
+    "history": "Diadaptasi dari kue egg tart Belanda 'Ronde Taart' pada masa kolonisasi di tanah Nieuw-Guinea, nama 'lontar' berasal dari lafal masyarakat lokal terhadap kata 'ronde taart'.",
+    "tasteCharacteristics": [
+      "Manis Susu Lembut",
+      "Kulit Pastry Renyah Mentega",
+      "Aroma Vanili Harum"
+    ],
+    "ingredients": [
+      "Kuning Telur Ayam Segar",
+      "Susu Kental Manis Berkualitas",
+      "Tepung Terigu untuk Kulit",
+      "Mentega Asli (Butter)",
+      "Air Bersih",
+      "Ekstrak Vanili",
+      "Taburan Kenari Cincang"
+    ],
+    "recipeSteps": [
+      "Campurkan tepung terigu dan mentega dingin, uleni perlahan hingga membentuk adonan pastry berbutir lembut.",
+      "Cetak adonan kulit di atas piring porselen lontar keramik khas bermotif bunga, ratakan dan rapikan tepinya.",
+      "Kocok perlahan kuning telur, susu kental manis, air, dan vanili hingga larut tanpa buih berlebih, lalu saring.",
+      "Tuangkan adonan custard susu ke dalam kulit pie yang telah dicetak di atas piring keramik.",
+      "Panggang dengan api kecil stabil selama 45-60 menit hingga custard matang mengilap dan pinggiran kulit renyah keemasan."
+    ],
+    "funFact": "Kue Lontar tradisional Papua dicetak dan dipanggang langsung di atas piring keramik porselen khas Belanda bermotif ikan atau bunga."
+  },
+  {
+    "id": "32",
+    "name": "Kepiting Soka Asap Tarakan",
+    "originCity": "Tarakan",
+    "city": "Tarakan",
+    "originProvince": "Kalimantan Utara",
+    "province": "Kalimantan Utara",
+    "islandRegion": "Kalimantan",
+    "category": "Seafood",
+    "imagePath": "assets/images/WhatsApp Image 2026-10-30 at 20.20.22.jpeg",
+    "rating": 4.8,
+    "description": "Kepiting cangkang lunak yang dibakar asap dengan rempah manis pedas gurih khas perbatasan Kalimantan.",
+    "history": "Kota Tarakan di Kalimantan Utara dijuluki 'Kota Paguntaka' dan surga kepiting soka dunia, membudidayakan kepiting bakau fase ganti kulit (molting) yang lembut seluruh tubuhnya.",
+    "tasteCharacteristics": [
+      "Cangkang Lunak Renyah",
+      "Smokey Arang Kelapa",
+      "Manis Gurih Rempah Saus"
+    ],
+    "ingredients": [
+      "Kepiting Soka (Soft Shell Crab) Segar",
+      "Kecap Manis Fermentasi",
+      "Bawang Putih & Merah Halus",
+      "Cabai Rawit",
+      "Ketumbar Sangrai",
+      "Madu Hutan",
+      "Mentega Olesan"
+    ],
+    "recipeSteps": [
+      "Cuci bersih kepiting soka cangkang lunak, tiriskan dan lumuri sedikit air jeruk nipis.",
+      "Campurkan bumbu bawang halus, ketumbar, kecap manis, madu, dan mentega cair.",
+      "Rendam kepiting soka dalam bumbu marinasi selama 30 menit agar rasa meresap ke dalam daging lunaknya.",
+      "Panggang kepiting di atas bara api arang sabut kelapa sambil terus diolesi sisa bumbu marinasi.",
+      "Bakar hingga cangkang lunak kepiting renyah berkaramel kecokelatan dan dapat disantap utuh tanpa sisa."
+    ],
+    "funFact": "Seluruh bagian kepiting soka—mulai dari capit, kaki, hingga cangkangnya—dapat dikunyah dan ditelan utuh karena kaya kalsium alami yang empuk."
+  },
+  {
+    "id": "33",
+    "name": "Nagasari Pisang Wangi",
+    "originCity": "Surakarta",
+    "city": "Surakarta",
+    "originProvince": "Jawa Tengah",
+    "province": "Jawa Tengah",
+    "islandRegion": "Jawa",
+    "category": "Kue Tradisional",
+    "imagePath": "assets/images/WhatsApp Image 2026-10-30 at 20.20.55.jpeg",
+    "rating": 4.7,
+    "description": "Kue basah kukus lembut dari tepung beras, santan kelapa, dan potongan pisang raja dibungkus rapi daun pisang.",
+    "history": "Nagasari merupakan kudapan keraton Jawa yang sarat simbolisme; nama 'naga' melambangkan hewan mulia penjaga kesucian dan 'sari' bermakna intisari kebaikan hidup.",
+    "tasteCharacteristics": [
+      "Lembut Halus Meleleh",
+      "Manis Alami Pisang Raja",
+      "Harum Daun Pisang Kukus"
+    ],
+    "ingredients": [
+      "Tepung Beras Halus",
+      "Tepung Tapioka Sedikit",
+      "Santan Kelapa Segar",
+      "Gula Pasir",
+      "Garam Sejumput",
+      "Pisang Raja Matang Iris Serong",
+      "Daun Pandan Wangi",
+      "Daun Pisang Pembungkus"
+    ],
+    "recipeSteps": [
+      "Campur tepung beras, tepung tapioka, gula pasir, dan garam, lalu tuang sebagian santan dingin dan aduk rata.",
+      "Rebus sisa santan bersama daun pandan hingga hangat, tuangkan larutan tepung beras sambil diaduk cepat di atas api kecil hingga adonan mengental kalis (bubur sumsum).",
+      "Ambil selembar daun pisang muda, letakkan satu sendok adonan putih, selipkan sepotong pisang raja di tengahnya, lalu tutup lagi dengan adonan.",
+      "Lipat daun pisang membungkus adonan menjadi segi empat rapi.",
+      "Kukus bungkusan nagasari dalam dandang panas selama 25-30 menit hingga matang lembut dan harum semerbak."
+    ],
+    "funFact": "Pisang raja dipilih karena mengeluarkan aroma madu harum alami dan tidak berair ketika dikukus dalam adonan tepung beras."
+  },
+  {
+    "id": "34",
+    "name": "Sayur Batang Talas (Lompong)",
+    "originCity": "Sleman",
+    "city": "Sleman",
+    "originProvince": "DI Yogyakarta",
+    "province": "DI Yogyakarta",
+    "islandRegion": "Jawa",
+    "category": "Makanan Tradisional",
+    "imagePath": "assets/images/WhatsApp Image 2026-10-30 at 20.22.13.jpeg",
+    "rating": 4.6,
+    "description": "Olahan batang talas muda yang dimasak bumbu santan kuning gurih lembut tanpa rasa gatal berkat racikan rempah kuno.",
+    "history": "Pangan desa tradisional lereng Gunung Merapi yang menunjukkan kearifan masyarakat agraris Jawa mengolah seluruh bagian tanaman talas (lompong) menjadi lauk pauk lezat bergizi.",
+    "tasteCharacteristics": [
+      "Lembut Berserat Lembut",
+      "Gurih Santan Rempah",
+      "Sedikit Pedas Hangat"
+    ],
+    "ingredients": [
+      "Batang Talas Muda (Lompong Sayur)",
+      "Santan Kelapa Sedang",
+      "Ikan Teri Asin Goreng",
+      "Bawang Merah & Putih",
+      "Kencur",
+      "Kunyit",
+      "Cabai Rawit Merah",
+      "Lengkuas & Daun Salam",
+      "Garam & Gula Jawa"
+    ],
+    "recipeSteps": [
+      "Kupas kulit ari luar batang talas muda, potong-potong sekitar 4 cm, remas-remas dengan garam kasar lalu cuci bersih dan rebus singkat untuk menghilangkan rasa gatal alami.",
+      "Haluskan bumbu bawang merah, bawang putih, kunyit, kencur, kemiri, dan cabai.",
+      "Tumis bumbu halus bersama lengkuas dan daun salam hingga harum matang.",
+      "Tuangkan santan kelapa dan masukkan ikan teri asin goreng, aduk perlahan agar santan tidak pecah.",
+      "Masukkan potongan batang talas lompong, masak dengan api sedang hingga batang talas empuk lembut menyerap bumbu santan."
+    ],
+    "funFact": "Meremas batang talas muda dengan garam dan merebusnya terlebih dahulu adalah teknik kuno efektif untuk melarutkan kristal kalsium oksalat penyebab rasa gatal."
+  },
+  {
+    "id": "35",
+    "name": "Ikan Kuah Kuning Pala Ternate",
+    "originCity": "Ternate",
+    "city": "Ternate",
+    "originProvince": "Maluku Utara",
+    "province": "Maluku Utara",
+    "islandRegion": "Maluku & Papua",
+    "category": "Makanan Berat",
+    "imagePath": "assets/images/WhatsApp Image 2026-10-30 at 20.26.30.jpeg",
+    "rating": 4.9,
+    "description": "Ikan bandeng dan tongkol berkuah asam pedas bumbu kunyit, buah pala Ternate, dan irisan tomat segar menyehatkan.",
+    "history": "Kepulauan Maluku Utara dikenal sebagai kepulauan rempah dunia (Spice Islands); sajian kuah kuning Kesultanan Ternate ini mengunggulkan buah pala segar sebagai elemen aroma mewah dan penghangat tubuh.",
+    "tasteCharacteristics": [
+      "Aromatik Buah Pala Khas",
+      "Segar Asam Kunyit",
+      "Pedas Hangat Badan"
+    ],
+    "ingredients": [
+      "Ikan Tongkol / Kakap Merah Segar",
+      "Daging Buah Pala Segar Ternate Iris",
+      "Kunyit Bakar Halus",
+      "Serai Memar",
+      "Daun Jeruk Purut",
+      "Bawang Merah & Putih",
+      "Cabai Rawit Merah Utuh",
+      "Perasan Air Lemon Cui / Nipis",
+      "Tomat Merah"
+    ],
+    "recipeSteps": [
+      "Bersihkan ikan laut segar, potong menjadi beberapa bagian dan lumuri dengan perasan lemon cui serta garam.",
+      "Rebus air bersama kunyit halus, irisan bawang merah, serai, dan daun jeruk hingga mendidih harum kuning cerah.",
+      "Masukkan irisan daging buah pala segar Ternate yang memberikan sensasi aroma rempah eksotis.",
+      "Masukkan potongan ikan segar dan cabai rawit utuh, masak dengan api sedang hingga ikan matang lembut.",
+      "Tambahkan irisan tomat segar dan perasan lemon cui sesaat sebelum disajikan, hidangkan selagi mengepul hangat."
+    ],
+    "funFact": "Penggunaan daging buah pala segar (bukan hanya bijinya) merupakan warisan kuliner eksklusif tanah Maluku Utara yang langka ditemui di belahan dunia lain."
+  }
+]
