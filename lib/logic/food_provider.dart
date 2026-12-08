@@ -1,10 +1,11 @@
 import 'dart:async';
+import 'dart:math';
 import 'package:flutter/foundation.dart';
 import '../data/datasources/local_food_source.dart';
 import '../data/models/food_model.dart';
 
 /// State management provider for the Nusantara culinary catalog,
-/// horizontal island filtering, and curated recommendation carousel.
+/// horizontal island filtering, sorting, and curated recommendation carousel.
 class FoodProvider extends ChangeNotifier {
   final LocalFoodSource _foodSource;
 
@@ -13,6 +14,7 @@ class FoodProvider extends ChangeNotifier {
   String _selectedIsland = 'Semua';
   String _selectedCategory = 'Semua';
   String _selectedTaste = 'Semua';
+  String _sortBy = 'default';
   bool _isLoading = false;
   String? _errorMessage;
 
@@ -39,6 +41,14 @@ class FoodProvider extends ChangeNotifier {
     'Legit',
   ];
 
+  /// Available sorting options for the home catalog.
+  static const Map<String, String> sortOptions = {
+    'default': 'Rekomendasi',
+    'rating': 'Rating Tertinggi',
+    'name': 'Nama A–Z',
+    'simple': 'Bahan Tersimpel',
+  };
+
   FoodProvider({required LocalFoodSource foodSource})
       : _foodSource = foodSource;
 
@@ -49,53 +59,146 @@ class FoodProvider extends ChangeNotifier {
   String get selectedIsland => _selectedIsland;
   String get selectedCategory => _selectedCategory;
   String get selectedTaste => _selectedTaste;
+  String get sortBy => _sortBy;
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
 
-  /// Returns foods filtered by current island chip, optional category, and taste characteristic.
+  bool get hasActiveFilters =>
+      _selectedIsland != 'Semua' ||
+      _selectedCategory != 'Semua' ||
+      _selectedTaste != 'Semua' ||
+      _sortBy != 'default';
+
+  /// Evaluates whether a [food] matches given filter criteria.
+  bool _matchesCriteria(
+    FoodModel food, {
+    required String island,
+    required String category,
+    required String taste,
+  }) {
+    final cleanIsland = island.trim().toLowerCase();
+    final cleanCategory = category.trim().toLowerCase();
+    final cleanTaste = taste.trim().toLowerCase();
+
+    // 1. Island filter evaluation
+    final bool matchesIsland;
+    if (cleanIsland == 'semua' || cleanIsland.isEmpty) {
+      matchesIsland = true;
+    } else if (cleanIsland == 'bali & nusa tenggara' ||
+        cleanIsland == 'bali & nt' ||
+        cleanIsland == 'bali/nt') {
+      final fi = food.islandRegion.toLowerCase();
+      matchesIsland = fi == 'bali & nt' || fi == 'bali & nusa tenggara';
+    } else {
+      matchesIsland = food.islandRegion.toLowerCase() == cleanIsland;
+    }
+    if (!matchesIsland) return false;
+
+    // 2. Category filter evaluation
+    final bool matchesCategory;
+    if (cleanCategory == 'semua' || cleanCategory.isEmpty) {
+      matchesCategory = true;
+    } else {
+      matchesCategory = food.category.toLowerCase() == cleanCategory;
+    }
+    if (!matchesCategory) return false;
+
+    // 3. Taste characteristic filter evaluation
+    final bool matchesTaste;
+    if (cleanTaste == 'semua' || cleanTaste.isEmpty) {
+      matchesTaste = true;
+    } else {
+      matchesTaste = food.tasteCharacteristics.any(
+        (t) =>
+            t.toLowerCase().contains(cleanTaste) ||
+            cleanTaste.contains(t.toLowerCase()),
+      );
+    }
+
+    return matchesTaste;
+  }
+
+  /// Counts dishes matching temporary filter selections (for live filter sheet preview).
+  int countMatchingFilters({
+    required String island,
+    required String category,
+    required String taste,
+  }) {
+    return _allFoods
+        .where(
+          (f) => _matchesCriteria(
+            f,
+            island: island,
+            category: category,
+            taste: taste,
+          ),
+        )
+        .length;
+  }
+
+  /// Returns foods filtered by current island chip, optional category, taste, and sort order.
   List<FoodModel> get filteredFoods {
-    final cleanIsland = _selectedIsland.trim().toLowerCase();
-    final cleanCategory = _selectedCategory.trim().toLowerCase();
-    final cleanTaste = _selectedTaste.trim().toLowerCase();
+    final filtered = _allFoods
+        .where(
+          (food) => _matchesCriteria(
+            food,
+            island: _selectedIsland,
+            category: _selectedCategory,
+            taste: _selectedTaste,
+          ),
+        )
+        .toList();
 
-    return _allFoods.where((food) {
-      // 1. Island filter evaluation
-      final bool matchesIsland;
-      if (cleanIsland == 'semua' || cleanIsland.isEmpty) {
-        matchesIsland = true;
-      } else if (cleanIsland == 'bali & nusa tenggara' ||
-          cleanIsland == 'bali & nt' ||
-          cleanIsland == 'bali/nt') {
-        final fi = food.islandRegion.toLowerCase();
-        matchesIsland = fi == 'bali & nt' || fi == 'bali & nusa tenggara';
-      } else {
-        matchesIsland = food.islandRegion.toLowerCase() == cleanIsland;
-      }
+    switch (_sortBy) {
+      case 'rating':
+        filtered.sort((a, b) => b.rating.compareTo(a.rating));
+        break;
+      case 'name':
+        filtered.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+        break;
+      case 'simple':
+        filtered.sort((a, b) => a.ingredients.length.compareTo(b.ingredients.length));
+        break;
+      default:
+        break;
+    }
 
-      if (!matchesIsland) return false;
+    return List<FoodModel>.unmodifiable(filtered);
+  }
 
-      // 2. Category filter evaluation
-      final bool matchesCategory;
-      if (cleanCategory == 'semua' || cleanCategory.isEmpty) {
-        matchesCategory = true;
-      } else {
-        matchesCategory = food.category.toLowerCase() == cleanCategory;
-      }
+  /// Returns related dishes from the same island or category (excluding [currentFood]).
+  List<FoodModel> getRelatedFoods(FoodModel currentFood, {int limit = 6}) {
+    final sameIsland = _allFoods
+        .where(
+          (f) =>
+              f.id != currentFood.id &&
+              f.islandRegion.toLowerCase() ==
+                  currentFood.islandRegion.toLowerCase(),
+        )
+        .toList();
+    final sameCategory = _allFoods
+        .where(
+          (f) =>
+              f.id != currentFood.id &&
+              f.islandRegion.toLowerCase() !=
+                  currentFood.islandRegion.toLowerCase() &&
+              f.category.toLowerCase() == currentFood.category.toLowerCase(),
+        )
+        .toList();
 
-      if (!matchesCategory) return false;
+    final combined = <FoodModel>[...sameIsland, ...sameCategory];
+    return combined.take(limit).toList(growable: false);
+  }
 
-      // 3. Taste characteristic filter evaluation
-      final bool matchesTaste;
-      if (cleanTaste == 'semua' || cleanTaste.isEmpty) {
-        matchesTaste = true;
-      } else {
-        matchesTaste = food.tasteCharacteristics.any(
-          (t) => t.toLowerCase().contains(cleanTaste) || cleanTaste.contains(t.toLowerCase()),
-        );
-      }
-
-      return matchesTaste;
-    }).toList(growable: false);
+  /// Picks a random dish from the catalog (optionally avoiding [excludeId]).
+  FoodModel? getRandomFood({String? excludeId}) {
+    if (_allFoods.isEmpty) return null;
+    final candidates = _allFoods.length > 1 && excludeId != null
+        ? _allFoods.where((f) => f.id != excludeId).toList()
+        : _allFoods;
+    if (candidates.isEmpty) return _allFoods.first;
+    final random = Random();
+    return candidates[random.nextInt(candidates.length)];
   }
 
   /// Loads all 35 traditional dishes from [LocalFoodSource],
@@ -145,6 +248,13 @@ class FoodProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Sets the active sorting order for the culinary catalog.
+  void setSortBy(String sortKey) {
+    if (_sortBy == sortKey || !sortOptions.containsKey(sortKey)) return;
+    _sortBy = sortKey;
+    notifyListeners();
+  }
+
   /// Batch applies island, category, and taste filters in one notification.
   void applyFilters({String? island, String? category, String? taste}) {
     bool changed = false;
@@ -165,16 +275,18 @@ class FoodProvider extends ChangeNotifier {
     }
   }
 
-  /// Resets all filters to default 'Semua'.
+  /// Resets all filters and sorting to default.
   void resetFilters() {
     if (_selectedIsland == 'Semua' &&
         _selectedCategory == 'Semua' &&
-        _selectedTaste == 'Semua') {
+        _selectedTaste == 'Semua' &&
+        _sortBy == 'default') {
       return;
     }
     _selectedIsland = 'Semua';
     _selectedCategory = 'Semua';
     _selectedTaste = 'Semua';
+    _sortBy = 'default';
     notifyListeners();
   }
 

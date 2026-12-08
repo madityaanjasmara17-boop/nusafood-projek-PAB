@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_typography.dart';
@@ -8,13 +9,14 @@ import '../../../logic/favorite_provider.dart';
 import '../../../logic/food_provider.dart';
 import '../../navigation/main_navigation_bar.dart';
 import '../../widgets/custom_button.dart';
+import '../../widgets/surprise_dish_modal.dart';
 import '../home/widgets/food_card.dart';
 
-/// Luxury Favorites Screen complying with GDD Section 3.5:
-/// - Isolated per logged-in user (QA-05 compliance)
-/// - Responsive 2-column grid of bookmarked dishes
-/// - Instant sync when toggling favorite states
-/// - Elegant empty state with warm culinary invitation and "Jelajah Kuliner" CTA
+/// User-first Favorites Screen with:
+/// - Full Light & Dark theme fidelity
+/// - Mini archipelago explorer progress & "Kocok dari Favorit" quick picker
+/// - Inline island filter when favorites span multiple regions
+/// - Warm, inviting empty state with "Jelajah Kuliner" CTA
 class FavoritesScreen extends StatefulWidget {
   const FavoritesScreen({super.key});
 
@@ -23,10 +25,11 @@ class FavoritesScreen extends StatefulWidget {
 }
 
 class _FavoritesScreenState extends State<FavoritesScreen> {
+  String _selectedRegion = 'Semua';
+
   @override
   void initState() {
     super.initState();
-    // Ensure the favorite provider's food registry and active user are updated
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       try {
@@ -37,9 +40,10 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
         if (foodProvider.allFoods.isNotEmpty) {
           favProvider.updateAvailableFoods(foodProvider.allFoods);
         }
-        final userId = (auth.currentUser != null && auth.currentUser!.id.isNotEmpty)
-            ? auth.currentUser!.id
-            : 'guest_user';
+        final userId =
+            (auth.currentUser != null && auth.currentUser!.id.isNotEmpty)
+                ? auth.currentUser!.id
+                : 'guest_user';
         if (favProvider.currentUserId != userId) {
           favProvider.loadFavorites(userId);
         }
@@ -50,6 +54,13 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final primaryText =
+        isDark ? AppColors.textDarkPrimary : AppColors.textLightPrimary;
+    final secondaryText =
+        isDark ? AppColors.textDarkSecondary : AppColors.textLightSecondary;
+    final cardBg = isDark ? AppColors.cardObsidian : AppColors.surfaceLight;
+    final borderColor =
+        isDark ? Colors.white.withValues(alpha: 0.08) : AppColors.borderLight;
 
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -58,186 +69,336 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
         child: Consumer<FavoriteProvider>(
           builder: (context, favProvider, _) {
             final favoriteFoods = favProvider.favoriteFoods;
+            final uniqueIslands = favoriteFoods
+                .map((f) => f.islandRegion)
+                .where((r) => r.isNotEmpty)
+                .toSet()
+                .toList();
+
+            // Reset region filter if that region no longer exists in favorites
+            final effectiveRegion = (_selectedRegion == 'Semua' ||
+                    uniqueIslands.contains(_selectedRegion))
+                ? _selectedRegion
+                : 'Semua';
+
+            final displayedFoods = effectiveRegion == 'Semua'
+                ? favoriteFoods
+                : favoriteFoods
+                    .where((f) => f.islandRegion == effectiveRegion)
+                    .toList();
 
             return Center(
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: ResponsiveUtils.maxContentWidth),
+                constraints: const BoxConstraints(
+                  maxWidth: ResponsiveUtils.maxContentWidth,
+                ),
                 child: CustomScrollView(
                   physics: const BouncingScrollPhysics(),
                   slivers: [
-                // 1. Header Section
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                    // 1. Header Section
+                    SliverToBoxAdapter(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            Row(
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Icon(
-                                  Icons.favorite_rounded,
-                                  size: 16,
-                                  color: AppColors.primaryTerracotta,
+                                Row(
+                                  children: [
+                                    const Icon(
+                                      Icons.favorite_rounded,
+                                      size: 16,
+                                      color: AppColors.primaryTerracotta,
+                                    ),
+                                    const SizedBox(width: 6),
+                                    Text(
+                                      'Koleksi Pribadi',
+                                      style: AppTypography.labelSmall().copyWith(
+                                        color: AppColors.primaryTerracotta,
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: 12,
+                                        letterSpacing: 0.5,
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                                const SizedBox(width: 6),
+                                const SizedBox(height: 4),
                                 Text(
-                                  'Koleksi Pribadi',
-                                  style: AppTypography.labelSmall().copyWith(
-                                    color: AppColors.primaryTerracotta,
-                                    fontWeight: FontWeight.w700,
-                                    fontSize: 12,
-                                    letterSpacing: 0.5,
+                                  'Koleksi Favorit',
+                                  style: AppTypography.headlineLarge().copyWith(
+                                    color: primaryText,
+                                    fontWeight: FontWeight.w800,
+                                    fontSize: 24,
                                   ),
                                 ),
                               ],
                             ),
-                            const SizedBox(height: 4),
-                            Text(
-                              'Koleksi Favorit',
-                              style: AppTypography.headlineMedium().copyWith(
-                                color: isDark
-                                    ? AppColors.textDarkPrimary
-                                    : AppColors.textLightPrimary,
-                                fontWeight: FontWeight.w800,
-                                fontSize: 24,
+
+                            // Count Badge
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 14,
+                                vertical: 6,
+                              ),
+                              decoration: BoxDecoration(
+                                color: cardBg,
+                                borderRadius: BorderRadius.circular(20),
+                                border: Border.all(
+                                  color: AppColors.primaryTerracotta
+                                      .withValues(alpha: 0.4),
+                                  width: 1.5,
+                                ),
+                              ),
+                              child: Text(
+                                '${favoriteFoods.length} Hidangan',
+                                style: AppTypography.labelSmall().copyWith(
+                                  color: AppColors.primaryTerracotta,
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 12,
+                                ),
                               ),
                             ),
                           ],
                         ),
+                      ),
+                    ),
 
-                        // Count Badge
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 14,
-                            vertical: 6,
-                          ),
-                          decoration: BoxDecoration(
-                            color: isDark
-                                ? AppColors.cardObsidian
-                                : AppColors.surfaceLight,
-                            borderRadius: BorderRadius.circular(20),
-                            border: Border.all(
-                              color: AppColors.primaryTerracotta.withValues(alpha: 0.35),
-                              width: 1.5,
+                    // 1.5 Quick Action & Island Progress Strip (when user has favorites)
+                    if (favoriteFoods.isNotEmpty)
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 11,
                             ),
-                          ),
-                          child: Text(
-                            '${favoriteFoods.length} Hidangan',
-                            style: AppTypography.labelSmall().copyWith(
-                              color: AppColors.primaryTerracotta,
-                              fontWeight: FontWeight.w700,
-                              fontSize: 12,
+                            decoration: BoxDecoration(
+                              color: cardBg,
+                              borderRadius: BorderRadius.circular(14),
+                              border: Border.all(color: borderColor),
+                            ),
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.public_rounded,
+                                  size: 20,
+                                  color: isDark
+                                      ? AppColors.forestEmeraldLight
+                                      : AppColors.forestEmeraldDark,
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: Text(
+                                    '${uniqueIslands.length} dari 6 wilayah Nusantara terkumpul',
+                                    style: AppTypography.bodySmall().copyWith(
+                                      color: primaryText,
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                ),
+                                if (favoriteFoods.length >= 2)
+                                  TextButton.icon(
+                                    onPressed: () {
+                                      HapticFeedback.mediumImpact();
+                                      SurpriseDishModal.show(
+                                        context,
+                                        customPool: favoriteFoods,
+                                        title: 'Kocok dari Favoritmu',
+                                      );
+                                    },
+                                    style: TextButton.styleFrom(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 10,
+                                        vertical: 4,
+                                      ),
+                                      backgroundColor: AppColors
+                                          .primaryTerracotta
+                                          .withValues(alpha: 0.14),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(16),
+                                      ),
+                                    ),
+                                    icon: const Icon(
+                                      Icons.casino_rounded,
+                                      size: 14,
+                                      color: AppColors.primaryTerracotta,
+                                    ),
+                                    label: Text(
+                                      'Acak',
+                                      style:
+                                          AppTypography.labelSmall().copyWith(
+                                        color: AppColors.primaryTerracotta,
+                                        fontWeight: FontWeight.w800,
+                                      ),
+                                    ),
+                                  ),
+                              ],
                             ),
                           ),
                         ),
-                      ],
-                    ),
-                  ),
-                ),
+                      ),
 
-                // 2. Body: Empty State or 2-Column Grid
-                if (favoriteFoods.isEmpty)
-                  SliverFillRemaining(
-                    hasScrollBody: false,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 36),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          // Luxury Empty Illustration Circle
-                          Container(
-                            width: 100,
-                            height: 100,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: AppColors.cardObsidian,
-                              border: Border.all(
-                                color: Colors.white.withValues(alpha: 0.08),
-                                width: 1.5,
-                              ),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withValues(alpha: 0.25),
-                                  blurRadius: 16,
-                                  offset: const Offset(0, 6),
+                    // Region Filter Pills when favorites span multiple islands
+                    if (uniqueIslands.length >= 2)
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: const EdgeInsets.only(bottom: 12),
+                          child: SizedBox(
+                            height: 36,
+                            child: ListView(
+                              scrollDirection: Axis.horizontal,
+                              physics: const BouncingScrollPhysics(),
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 16),
+                              children: ['Semua', ...uniqueIslands].map((reg) {
+                                final isSelected = effectiveRegion == reg;
+                                return Padding(
+                                  padding:
+                                      const EdgeInsets.symmetric(horizontal: 4),
+                                  child: ChoiceChip(
+                                    label: Text(
+                                      reg,
+                                      style: AppTypography.labelSmall().copyWith(
+                                        color: isSelected
+                                            ? Colors.white
+                                            : secondaryText,
+                                        fontWeight: isSelected
+                                            ? FontWeight.w700
+                                            : FontWeight.w600,
+                                      ),
+                                    ),
+                                    selected: isSelected,
+                                    onSelected: (_) {
+                                      HapticFeedback.selectionClick();
+                                      setState(() => _selectedRegion = reg);
+                                    },
+                                    selectedColor: AppColors.primaryTerracotta,
+                                    backgroundColor: cardBg,
+                                    showCheckmark: false,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(20),
+                                      side: BorderSide(
+                                        color: isSelected
+                                            ? AppColors.primaryTerracotta
+                                            : borderColor,
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              }).toList(),
+                            ),
+                          ),
+                        ),
+                      ),
+
+                    // 2. Body: Empty State or Responsive Grid
+                    if (favoriteFoods.isEmpty)
+                      SliverFillRemaining(
+                        hasScrollBody: false,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 36),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Container(
+                                width: 100,
+                                height: 100,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: cardBg,
+                                  border: Border.all(
+                                    color: borderColor,
+                                    width: 1.5,
+                                  ),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black.withValues(
+                                        alpha: isDark ? 0.25 : 0.06,
+                                      ),
+                                      blurRadius: 16,
+                                      offset: const Offset(0, 6),
+                                    ),
+                                  ],
                                 ),
-                              ],
-                            ),
-                            child: Center(
-                              child: Icon(
-                                Icons.favorite_border_rounded,
-                                size: 48,
-                                color: AppColors.primaryTerracotta.withValues(alpha: 0.6),
+                                child: Center(
+                                  child: Icon(
+                                    Icons.favorite_border_rounded,
+                                    size: 48,
+                                    color: AppColors.primaryTerracotta
+                                        .withValues(alpha: 0.7),
+                                  ),
+                                ),
                               ),
-                            ),
+                              const SizedBox(height: 24),
+                              Text(
+                                'Belum Ada Favorit',
+                                style: AppTypography.headlineSmall().copyWith(
+                                  color: primaryText,
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 20,
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                'Tandai kuliner tradisional yang Anda sukai dengan menekan tombol hati untuk menyimpannya di sini.',
+                                textAlign: TextAlign.center,
+                                style: AppTypography.bodyMedium().copyWith(
+                                  color: secondaryText,
+                                  height: 1.55,
+                                  fontSize: 13.5,
+                                ),
+                              ),
+                              const SizedBox(height: 28),
+                              SizedBox(
+                                width: 210,
+                                child: CustomButton(
+                                  text: 'Jelajah Kuliner',
+                                  iconData: Icons.explore_rounded,
+                                  onPressed: () {
+                                    MainNavigationScaffold.navigateToTab(
+                                      context,
+                                      0,
+                                    );
+                                  },
+                                ),
+                              ),
+                              const SizedBox(height: 80),
+                            ],
                           ),
-                          const SizedBox(height: 24),
-
-                          Text(
-                            'Belum Ada Favorit',
-                            style: AppTypography.headlineSmall().copyWith(
-                              color: AppColors.textDarkPrimary,
-                              fontWeight: FontWeight.w700,
-                              fontSize: 20,
-                            ),
+                        ),
+                      )
+                    else
+                      SliverPadding(
+                        padding: const EdgeInsets.fromLTRB(16, 4, 16, 108),
+                        sliver: SliverGrid(
+                          gridDelegate:
+                              SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount:
+                                ResponsiveUtils.getGridCrossAxisCount(context),
+                            mainAxisSpacing: 12,
+                            crossAxisSpacing: 12,
+                            childAspectRatio:
+                                ResponsiveUtils.getGridChildAspectRatio(context),
                           ),
-                          const SizedBox(height: 8),
-
-                          Text(
-                            'Tandai kuliner tradisional yang Anda sukai dengan menekan tombol hati untuk menyimpannya di sini.',
-                            textAlign: TextAlign.center,
-                            style: AppTypography.bodyMedium().copyWith(
-                              color: AppColors.textDarkSecondary,
-                              height: 1.55,
-                              fontSize: 13.5,
-                            ),
+                          delegate: SliverChildBuilderDelegate(
+                            (context, index) {
+                              final food = displayedFoods[index];
+                              return FoodCard(food: food);
+                            },
+                            childCount: displayedFoods.length,
                           ),
-                          const SizedBox(height: 28),
-
-                          // CTA Button
-                          SizedBox(
-                            width: 200,
-                            child: CustomButton(
-                              text: 'Jelajah Kuliner',
-                              iconData: Icons.explore_rounded,
-                              onPressed: () {
-                                MainNavigationScaffold.navigateToTab(context, 0);
-                              },
-                            ),
-                          ),
-                          const SizedBox(height: 80),
-                        ],
+                        ),
                       ),
-                    ),
-                  )
-                else
-                  SliverPadding(
-                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 100),
-                    sliver: SliverGrid(
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: ResponsiveUtils.getGridCrossAxisCount(context),
-                        mainAxisSpacing: 12,
-                        crossAxisSpacing: 12,
-                        childAspectRatio: ResponsiveUtils.getGridChildAspectRatio(context),
-                      ),
-                      delegate: SliverChildBuilderDelegate(
-                        (context, index) {
-                          final food = favoriteFoods[index];
-                          return FoodCard(food: food);
-                        },
-                        childCount: favoriteFoods.length,
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        );
-      },
+                  ],
+                ),
+              ),
+            );
+          },
         ),
       ),
     );

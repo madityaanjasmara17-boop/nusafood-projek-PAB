@@ -26,7 +26,7 @@ class NavigationDestinationItem {
   });
 }
 
-/// Root navigation scaffold maintaining tab state via [IndexedStack]
+/// Root navigation scaffold maintaining tab state via [PageView]
 /// and hosting the floating curved glassmorphic bottom bar.
 class MainNavigationScaffold extends StatefulWidget {
   final int initialIndex;
@@ -36,7 +36,7 @@ class MainNavigationScaffold extends StatefulWidget {
     this.initialIndex = 0,
   });
 
-  /// Allows child screens (e.g. Empty State CTAs) to switch active tabs.
+  /// Allows child screens (e.g. Empty State CTAs, Header Avatar) to switch active tabs.
   static void navigateToTab(BuildContext context, int index) {
     final state = context.findAncestorStateOfType<_MainNavigationScaffoldState>();
     if (state != null) {
@@ -181,7 +181,8 @@ class _MainNavigationScaffoldState extends State<MainNavigationScaffold> {
   }
 }
 
-/// Curved floating glassmorphic bottom navigation bar with BackdropFilter blur.
+/// Curved floating glassmorphic bottom navigation bar with BackdropFilter blur
+/// and live favorite count indicator.
 class MainNavigationBar extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
@@ -220,36 +221,41 @@ class MainNavigationBar extends StatelessWidget {
     final bottomInset = MediaQuery.of(context).padding.bottom;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
+    int favoriteCount = 0;
+    try {
+      favoriteCount = context.watch<FavoriteProvider>().favoriteCount;
+    } catch (_) {}
+
     return Padding(
       padding: EdgeInsets.fromLTRB(
-        AppDimens.paddingMd, // 16.0
+        AppDimens.paddingMd,
         0,
         AppDimens.paddingMd,
         (bottomInset > 0 ? bottomInset : AppDimens.paddingSm) + 8,
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(AppDimens.radiusXl), // 24dp
+        borderRadius: BorderRadius.circular(AppDimens.radiusXl),
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 15.0, sigmaY: 15.0),
           child: Container(
-            height: 68,
+            height: 70,
             decoration: BoxDecoration(
               color: isDark
-                  ? AppColors.cardDark.withValues(alpha: 0.85)
-                  : AppColors.surfaceLight.withValues(alpha: 0.90),
+                  ? AppColors.cardDark.withValues(alpha: 0.88)
+                  : AppColors.surfaceLight.withValues(alpha: 0.94),
               borderRadius: BorderRadius.circular(AppDimens.radiusXl),
               border: Border.all(
                 color: isDark
-                    ? Colors.white.withValues(alpha: 0.08)
+                    ? Colors.white.withValues(alpha: 0.10)
                     : AppColors.borderLight,
                 width: 1.0,
               ),
               boxShadow: [
                 BoxShadow(
                   color: isDark
-                      ? const Color(0x59000000) // 35% black
-                      : Colors.black.withValues(alpha: 0.08),
-                  blurRadius: 20,
+                      ? const Color(0x66000000)
+                      : Colors.black.withValues(alpha: 0.10),
+                  blurRadius: 24,
                   offset: const Offset(0, 8),
                 ),
               ],
@@ -259,11 +265,15 @@ class MainNavigationBar extends StatelessWidget {
               children: List.generate(destinations.length, (index) {
                 final item = destinations[index];
                 final isSelected = currentIndex == index;
+                final badgeCount =
+                    (index == 2 && favoriteCount > 0) ? favoriteCount : 0;
                 return Expanded(
                   child: _NavBarItem(
                     key: Key('nav_destination_$index'),
                     item: item,
                     isSelected: isSelected,
+                    isDark: isDark,
+                    badgeCount: badgeCount,
                     onTap: () => onTap(index),
                   ),
                 );
@@ -279,20 +289,24 @@ class MainNavigationBar extends StatelessWidget {
 class _NavBarItem extends StatelessWidget {
   final NavigationDestinationItem item;
   final bool isSelected;
+  final bool isDark;
+  final int badgeCount;
   final VoidCallback onTap;
 
   const _NavBarItem({
     super.key,
     required this.item,
     required this.isSelected,
+    required this.isDark,
+    this.badgeCount = 0,
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    final color = isSelected
-        ? AppColors.primaryTerracotta // #E07A5F
-        : AppColors.textSecondaryDark;
+    final inactiveColor =
+        isDark ? AppColors.textSecondaryDark : AppColors.textLightSecondary;
+    final color = isSelected ? AppColors.primaryTerracotta : inactiveColor;
 
     return Semantics(
       label: item.label,
@@ -306,26 +320,64 @@ class _NavBarItem extends StatelessWidget {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 250),
           curve: Curves.easeOutCubic,
-          padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 8),
+          padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 6),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 250),
-                curve: Curves.easeOutCubic,
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-                decoration: BoxDecoration(
-                  color: isSelected
-                      ? AppColors.primaryTerracotta.withValues(alpha: 0.15)
-                      : Colors.transparent,
-                  borderRadius: BorderRadius.circular(AppDimens.radiusPill),
-                ),
-                child: Icon(
-                  isSelected ? item.activeIcon : item.inactiveIcon,
-                  color: color,
-                  size: 24,
-                ),
+              Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 250),
+                    curve: Curves.easeOutCubic,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: isSelected
+                          ? AppColors.primaryTerracotta.withValues(alpha: 0.16)
+                          : Colors.transparent,
+                      borderRadius: BorderRadius.circular(AppDimens.radiusPill),
+                    ),
+                    child: Icon(
+                      isSelected ? item.activeIcon : item.inactiveIcon,
+                      color: color,
+                      size: 24,
+                    ),
+                  ),
+                  if (badgeCount > 0)
+                    Positioned(
+                      right: 6,
+                      top: -2,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 5,
+                          vertical: 1.5,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.primaryTerracotta,
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(
+                            color: isDark
+                                ? AppColors.cardDark
+                                : AppColors.surfaceLight,
+                            width: 1.2,
+                          ),
+                        ),
+                        child: Text(
+                          badgeCount > 99 ? '99+' : '$badgeCount',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 9,
+                            fontWeight: FontWeight.w800,
+                            height: 1.1,
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
               ),
               const SizedBox(height: 2),
               AnimatedDefaultTextStyle(
