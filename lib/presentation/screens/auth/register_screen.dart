@@ -64,6 +64,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
     super.dispose();
   }
 
+  /// Returns to the login route, replacing this screen so the auth stack stays
+  /// one screen deep.
+  void _navigateBackToLogin() {
+    Navigator.pushReplacementNamed(context, '/login');
+  }
+
   double _computePasswordStrength(String pwd) {
     if (pwd.isEmpty) return 0.0;
     double score = 0.0;

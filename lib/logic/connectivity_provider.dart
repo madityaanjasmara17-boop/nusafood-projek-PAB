@@ -38,28 +38,28 @@ class ConnectivityProvider extends ChangeNotifier {
   /// The timestamp of the most recent connectivity check.
   DateTime? get lastCheckedAt => _lastCheckedAt;
 
-  /// A human-readable Indonesian label describing the active connection type.
-  String get connectionTypeLabel {
+  /// A short Indonesian label naming the active connection transport.
+  String get connectionLabel {
     if (!_isConnected || _results.isEmpty) {
-      return 'Tidak Terhubung (Mode Offline)';
+      return 'Mode Offline';
     }
     if (_results.contains(ConnectivityResult.wifi)) {
-      return 'Terhubung via Wi-Fi';
+      return 'Wi-Fi';
     }
     if (_results.contains(ConnectivityResult.mobile)) {
-      return 'Terhubung via Data Seluler';
+      return 'Data Seluler';
     }
     if (_results.contains(ConnectivityResult.ethernet)) {
-      return 'Terhubung via Ethernet';
+      return 'Ethernet';
     }
     if (_results.contains(ConnectivityResult.vpn)) {
-      return 'Terhubung via VPN';
+      return 'VPN';
     }
-    return 'Terhubung ke Internet';
+    return 'Internet';
   }
 
   Future<void> _initConnectivity() async {
-    await checkConnection();
+    await checkNow();
     try {
       _subscription = _connectivity.onConnectivityChanged.listen(
         _updateStatus,
@@ -71,7 +71,7 @@ class ConnectivityProvider extends ChangeNotifier {
   }
 
   /// Performs an on-demand connectivity check and updates listeners.
-  Future<void> checkConnection() async {
+  Future<void> checkNow() async {
     _isChecking = true;
     notifyListeners();
 

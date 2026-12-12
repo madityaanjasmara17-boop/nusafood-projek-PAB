@@ -53,6 +53,12 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
+  /// Opens the registration route, replacing the login screen so the auth
+  /// stack stays one screen deep.
+  void _navigateToRegister() {
+    Navigator.pushReplacementNamed(context, '/register');
+  }
+
   Future<void> _handleLogin() async {
     FocusScope.of(context).unfocus();
     if (!_formKey.currentState!.validate()) return;
