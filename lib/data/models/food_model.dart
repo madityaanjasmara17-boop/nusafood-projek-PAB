@@ -1,23 +1,60 @@
 import 'package:flutter/foundation.dart';
 
-/// Represents a traditional Indonesian culinary dish in the Nusa Food catalog.
+/// A traditional Indonesian culinary dish in the Nusa Food catalog.
+///
+/// Stores metadata, sensory profile, ingredients, recipe steps, and optional
+/// gallery media used across the home, search, favorite, and detail screens.
 @immutable
 class FoodModel {
+  /// The unique identifier of this dish.
   final String id;
+
+  /// The display name of this dish.
   final String name;
+
+  /// The city of origin for this dish.
   final String originCity;
+
+  /// The province of origin for this dish.
   final String originProvince;
+
+  /// The Indonesian archipelago region where this dish originates.
   final String islandRegion;
+
+  /// The culinary category of this dish.
   final String category;
+
+  /// The local asset path for the primary photo of this dish.
   final String imagePath;
+
+  /// The community rating of this dish on a 1.0 to 5.0 scale.
   final double rating;
+
+  /// The narrative description of this dish and its flavor profile.
   final String description;
+
+  /// The historical and cultural background of this dish.
   final String history;
+
+  /// The sensory taste tags that characterize this dish.
   final List<String> tasteCharacteristics;
+
+  /// The list of primary ingredients and spices required for this dish.
   final List<String> ingredients;
+
+  /// The ordered preparation and cooking steps for this dish.
   final List<String> recipeSteps;
+
+  /// An optional cultural trivia or fun fact about this dish.
   final String? funFact;
 
+  /// The recommended serving or culinary hunting hours for this dish.
+  final String servingHours;
+
+  /// Optional remote image URLs displayed inside the detail photo gallery.
+  final List<String> galleryUrls;
+
+  /// Creates a [FoodModel] instance with all required culinary attributes.
   const FoodModel({
     required this.id,
     required this.name,
@@ -33,6 +70,8 @@ class FoodModel {
     required this.ingredients,
     required this.recipeSteps,
     this.funFact,
+    this.servingHours = 'Setiap hari, 08.00 - 21.00 WIB',
+    this.galleryUrls = const [],
   });
 
   /// Valid island categories recognized by the application filter system.
@@ -56,13 +95,14 @@ class FoodModel {
     'Kudapan Manis',
   };
 
-  /// Constructs a [FoodModel] from a JSON map with defensive type parsing.
+  /// Constructs a [FoodModel] from a JSON [json] map with defensive parsing.
   factory FoodModel.fromJson(Map<String, dynamic> json) {
     return FoodModel(
       id: json['id']?.toString() ?? '',
       name: json['name'] as String? ?? '',
       originCity: (json['originCity'] ?? json['city']) as String? ?? '',
-      originProvince: (json['originProvince'] ?? json['province']) as String? ?? '',
+      originProvince:
+          (json['originProvince'] ?? json['province']) as String? ?? '',
       islandRegion: json['islandRegion'] as String? ?? '',
       category: json['category'] as String? ?? '',
       imagePath: json['imagePath'] as String? ?? '',
@@ -82,10 +122,16 @@ class FoodModel {
               .toList() ??
           const [],
       funFact: json['funFact'] as String?,
+      servingHours: json['servingHours'] as String? ??
+          'Setiap hari, 08.00 - 21.00 WIB',
+      galleryUrls: (json['galleryUrls'] as List<dynamic>?)
+              ?.map((e) => e.toString())
+              .toList() ??
+          const [],
     );
   }
 
-  /// Serializes the [FoodModel] into a standard JSON map.
+  /// Serializes this [FoodModel] into a standard JSON map.
   Map<String, dynamic> toJson() {
     return {
       'id': id,
@@ -102,11 +148,15 @@ class FoodModel {
       'ingredients': ingredients,
       'recipeSteps': recipeSteps,
       'funFact': funFact,
+      if (servingHours != 'Setiap hari, 08.00 - 21.00 WIB')
+        'servingHours': servingHours,
+      if (galleryUrls.isNotEmpty) 'galleryUrls': galleryUrls,
     };
   }
 
   /// Returns a copy of this [FoodModel] with the specified fields replaced.
-  /// Pass [clearFunFact: true] to explicitly set [funFact] to null.
+  ///
+  /// Pass `clearFunFact: true` to explicitly set [funFact] to `null`.
   FoodModel copyWith({
     String? id,
     String? name,
@@ -123,6 +173,8 @@ class FoodModel {
     List<String>? recipeSteps,
     String? funFact,
     bool clearFunFact = false,
+    String? servingHours,
+    List<String>? galleryUrls,
   }) {
     return FoodModel(
       id: id ?? this.id,
@@ -145,10 +197,14 @@ class FoodModel {
           ? List<String>.unmodifiable(recipeSteps)
           : this.recipeSteps,
       funFact: clearFunFact ? null : (funFact ?? this.funFact),
+      servingHours: servingHours ?? this.servingHours,
+      galleryUrls: galleryUrls != null
+          ? List<String>.unmodifiable(galleryUrls)
+          : this.galleryUrls,
     );
   }
 
-  /// Validates model field constraints according to GDD & QA criteria.
+  /// Whether this [FoodModel] satisfies all catalog validation constraints.
   bool get isValid {
     return id.isNotEmpty &&
         name.isNotEmpty &&
@@ -184,7 +240,9 @@ class FoodModel {
         listEquals(other.tasteCharacteristics, tasteCharacteristics) &&
         listEquals(other.ingredients, ingredients) &&
         listEquals(other.recipeSteps, recipeSteps) &&
-        other.funFact == funFact;
+        other.funFact == funFact &&
+        other.servingHours == servingHours &&
+        listEquals(other.galleryUrls, galleryUrls);
   }
 
   @override
@@ -204,6 +262,8 @@ class FoodModel {
       Object.hashAll(ingredients),
       Object.hashAll(recipeSteps),
       funFact,
+      servingHours,
+      Object.hashAll(galleryUrls),
     );
   }
 

@@ -6,17 +6,26 @@ import '../../../core/constants/app_dimens.dart';
 import '../../../core/constants/app_typography.dart';
 import '../../../core/utils/responsive_utils.dart';
 import '../../../logic/auth_provider.dart';
+import '../../../logic/connectivity_provider.dart';
 import '../../../logic/favorite_provider.dart';
 import '../../../logic/food_provider.dart';
 import '../../../logic/theme_provider.dart';
 import '../../widgets/batik_pattern_painter.dart';
 import '../../widgets/custom_button.dart';
+import '../../widgets/profile_info_item.dart';
 
-/// User profile screen displaying active account details, "Paspor Rasa Nusantara"
-/// island stamp tracker, catalog statistics, theme toggle, and secure logout.
-class ProfileScreen extends StatelessWidget {
+/// Displays active account details, editable profile information, avatar
+/// customization, "Paspor Rasa Nusantara" island stamps, internet status,
+/// theme switcher, and session actions (Pertemuan 5, 9, 10, 13).
+class ProfileScreen extends StatefulWidget {
+  /// Creates a [ProfileScreen].
   const ProfileScreen({super.key});
 
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
   static const List<String> _passportRegions = [
     'Sumatera',
     'Jawa',
@@ -25,6 +34,24 @@ class ProfileScreen extends StatelessWidget {
     'Bali & NT',
     'Maluku & Papua',
   ];
+
+  static const Map<String, IconData> _avatarPresets = {
+    'chef': Icons.restaurant_rounded,
+    'spice': Icons.local_fire_department_rounded,
+    'noodle': Icons.ramen_dining_rounded,
+    'coffee': Icons.coffee_rounded,
+    'explore': Icons.explore_rounded,
+    'heritage': Icons.auto_awesome_rounded,
+  };
+
+  static const Map<String, String> _avatarPresetLabels = {
+    'chef': 'Koki Nusantara',
+    'spice': 'Pecinta Pedas',
+    'noodle': 'Penikmat Kuah',
+    'coffee': 'Peracik Kopi',
+    'explore': 'Penjelajah',
+    'heritage': 'Pelestari Rasa',
+  };
 
   String _getExplorerRank(int favoriteCount) {
     if (favoriteCount >= 15) return 'Maestro Kuliner';
@@ -42,6 +69,296 @@ class ProfileScreen extends StatelessWidget {
       }
       return rl == lower;
     });
+  }
+
+  Future<void> _showEditNameDialog(
+    BuildContext context,
+    String currentName,
+  ) async {
+    final controller = TextEditingController(text: currentName);
+    final formKey = GlobalKey<FormState>();
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final primaryText =
+        isDark ? AppColors.textPrimaryDark : AppColors.textLightPrimary;
+
+    final updatedName = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          backgroundColor: isDark ? AppColors.cardDark : AppColors.surfaceLight,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppDimens.radiusLg),
+          ),
+          title: Text(
+            'Ubah Nama Profil',
+            style: AppTypography.heading3.copyWith(
+              color: primaryText,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          content: Form(
+            key: formKey,
+            child: TextFormField(
+              key: const Key('edit_profile_name_field'),
+              controller: controller,
+              autofocus: true,
+              textCapitalization: TextCapitalization.words,
+              decoration: const InputDecoration(
+                labelText: 'Nama Lengkap',
+                hintText: 'Masukkan nama lengkap Anda',
+                prefixIcon: Icon(Icons.person_outline_rounded),
+                border: OutlineInputBorder(),
+              ),
+              validator: (val) {
+                if (val == null || val.trim().length < 2) {
+                  return 'Nama minimal 2 karakter';
+                }
+                return null;
+              },
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: const Text('Batal'),
+            ),
+            ElevatedButton(
+              key: const Key('edit_profile_save_button'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.primaryTerracotta,
+                foregroundColor: Colors.white,
+              ),
+              onPressed: () {
+                if (formKey.currentState?.validate() ?? false) {
+                  Navigator.of(dialogContext).pop(controller.text.trim());
+                }
+              },
+              child: const Text('Simpan'),
+            ),
+          ],
+        );
+      },
+    );
+
+    controller.dispose();
+
+    if (updatedName != null && updatedName.isNotEmpty && context.mounted) {
+      final auth = context.read<AuthProvider>();
+      final ok = await auth.updateProfile(name: updatedName);
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).hideCurrentSnackBar();
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            ok
+                ? 'Nama profil diperbarui menjadi $updatedName'
+                : (auth.errorMessage ?? 'Gagal memperbarui profil'),
+          ),
+        ),
+      );
+    }
+  }
+
+  Future<void> _showAvatarPickerSheet(
+    BuildContext context,
+    String? activePreset,
+  ) async {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final primaryText =
+        isDark ? AppColors.textPrimaryDark : AppColors.textLightPrimary;
+    final secondaryText =
+        isDark ? AppColors.textSecondaryDark : AppColors.textLightSecondary;
+
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: isDark ? AppColors.cardDark : AppColors.surfaceLight,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (sheetContext) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
+                  child: Container(
+                    width: 40,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: secondaryText.withValues(alpha: 0.35),
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  'Pilih Avatar Profil',
+                  style: AppTypography.heading3.copyWith(
+                    color: primaryText,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Personalisasi ikon avatar Nusantara Anda.',
+                  style: AppTypography.bodySmall().copyWith(
+                    color: secondaryText,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
+                  children: [
+                    ..._avatarPresets.entries.map((entry) {
+                      final isSelected = activePreset == entry.key;
+                      return InkWell(
+                        onTap: () async {
+                          HapticFeedback.selectionClick();
+                          final auth = context.read<AuthProvider>();
+                          final name =
+                              auth.currentUser?.name ?? 'Penikmat Kuliner';
+                          await auth.updateProfile(
+                            name: name,
+                            avatarPreset: entry.key,
+                            updateAvatar: true,
+                          );
+                          if (sheetContext.mounted) {
+                            Navigator.of(sheetContext).pop();
+                          }
+                        },
+                        borderRadius: BorderRadius.circular(16),
+                        child: Container(
+                          width: 98,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 12,
+                          ),
+                          decoration: BoxDecoration(
+                            color: isSelected
+                                ? AppColors.primaryTerracotta
+                                    .withValues(alpha: 0.16)
+                                : (isDark
+                                    ? AppColors.elevatedObsidian
+                                    : AppColors.surfaceLightSecondary),
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(
+                              color: isSelected
+                                  ? AppColors.primaryTerracotta
+                                  : Colors.transparent,
+                              width: 1.5,
+                            ),
+                          ),
+                          child: Column(
+                            children: [
+                              CircleAvatar(
+                                radius: 22,
+                                backgroundColor: AppColors.primaryTerracotta
+                                    .withValues(alpha: 0.15),
+                                child: Icon(
+                                  entry.value,
+                                  color: AppColors.primaryTerracotta,
+                                  size: 22,
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                _avatarPresetLabels[entry.key] ?? entry.key,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                textAlign: TextAlign.center,
+                                style: AppTypography.caption.copyWith(
+                                  color: primaryText,
+                                  fontWeight: isSelected
+                                      ? FontWeight.w800
+                                      : FontWeight.w600,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    }),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                SizedBox(
+                  width: double.infinity,
+                  child: TextButton.icon(
+                    onPressed: () async {
+                      final auth = context.read<AuthProvider>();
+                      final name = auth.currentUser?.name ?? 'Penikmat Kuliner';
+                      await auth.updateProfile(
+                        name: name,
+                        avatarPreset: null,
+                        updateAvatar: true,
+                      );
+                      if (sheetContext.mounted) {
+                        Navigator.of(sheetContext).pop();
+                      }
+                    },
+                    icon: const Icon(Icons.restart_alt_rounded, size: 18),
+                    label: const Text('Gunakan Inisial Nama'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _showAboutAppDialog(BuildContext context) async {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final primaryText =
+        isDark ? AppColors.textPrimaryDark : AppColors.textLightPrimary;
+    final secondaryText =
+        isDark ? AppColors.textSecondaryDark : AppColors.textLightSecondary;
+
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          backgroundColor: isDark ? AppColors.cardDark : AppColors.surfaceLight,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppDimens.radiusXl),
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const FlutterLogo(size: 56),
+              const SizedBox(height: 12),
+              Text(
+                'Nusa Food v1.0.0',
+                style: AppTypography.heading3.copyWith(
+                  color: primaryText,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                'Ensiklopedia Kuliner Nusantara berbasis Flutter & Material Design 3. Dilengkapi arsitektur offline-first, enkripsi SHA-256, pemantauan koneksi internet, dan dokumentasi HAKI Program Komputer.',
+                textAlign: TextAlign.center,
+                style: AppTypography.bodySmall().copyWith(
+                  color: secondaryText,
+                  height: 1.55,
+                ),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: const Text('Tutup'),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   Future<void> _showLogoutConfirmationDialog(BuildContext context) async {
@@ -206,6 +523,9 @@ class ProfileScreen extends StatelessWidget {
     final userEmail =
         user?.email.isNotEmpty == true ? user!.email : 'tamu@nusafood.id';
     final initial = userName.isNotEmpty ? userName[0].toUpperCase() : 'N';
+    final avatarIcon = user?.avatarPreset != null
+        ? _avatarPresets[user!.avatarPreset]
+        : null;
 
     final favoriteProvider = context.watch<FavoriteProvider>();
     final foodProvider = context.watch<FoodProvider>();
@@ -215,7 +535,15 @@ class ProfileScreen extends StatelessWidget {
       themeProvider = context.watch<ThemeProvider>();
     } catch (_) {}
 
+    ConnectivityProvider? connectivityProvider;
+    try {
+      connectivityProvider = context.watch<ConnectivityProvider>();
+    } catch (_) {}
+
     final isThemeDark = themeProvider?.isDarkMode ?? isDark;
+    final isConnected = connectivityProvider?.isConnected ?? true;
+    final connectionLabel =
+        connectivityProvider?.connectionLabel ?? 'Offline-Ready';
 
     final totalFavorites = favoriteProvider.favoriteFoodIds.length;
     final totalDishes =
@@ -263,7 +591,7 @@ class ProfileScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: AppDimens.paddingLg),
 
-                  // User Info Card with subtle Batik Kawung heritage overlay
+                  // 1. Layered ProfileHeader with Batik Banner, Overlapping CircleAvatar & Camera Button (Pertemuan 13)
                   ClipRRect(
                     borderRadius: BorderRadius.circular(AppDimens.radiusLg),
                     child: Container(
@@ -275,124 +603,177 @@ class ProfileScreen extends StatelessWidget {
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black
-                                .withValues(alpha: isDark ? 0.3 : 0.06),
-                            blurRadius: 12,
-                            offset: const Offset(0, 4),
+                                .withValues(alpha: isDark ? 0.30 : 0.06),
+                            blurRadius: 14,
+                            offset: const Offset(0, 5),
                           ),
                         ],
                       ),
-                      child: Stack(
+                      child: Column(
                         children: [
-                          Positioned.fill(
-                            child: CustomPaint(
-                              painter: BatikKawungPainter(
-                                color: (isDark
-                                        ? AppColors.kunyitGold
-                                        : AppColors.primaryTerracotta)
-                                    .withValues(alpha: 0.05),
-                                spacing: 38,
-                              ),
-                            ),
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.all(AppDimens.paddingLg),
-                            child: Row(
+                          // Top Decorative Batik Banner + Overlapping Avatar Stack
+                          SizedBox(
+                            height: 144,
+                            child: Stack(
+                              clipBehavior: Clip.none,
                               children: [
+                                // Gradient + Batik Kawung header backdrop
                                 Container(
-                                  width: 68,
-                                  height: 68,
-                                  decoration: BoxDecoration(
-                                    gradient: const LinearGradient(
+                                  height: 98,
+                                  width: double.infinity,
+                                  decoration: const BoxDecoration(
+                                    gradient: LinearGradient(
                                       begin: Alignment.topLeft,
                                       end: Alignment.bottomRight,
                                       colors: [
-                                        AppColors.primaryTerracotta,
-                                        AppColors.kunyitGoldDark,
+                                        AppColors.deepNavySlate,
+                                        AppColors.primaryTerracottaDark,
                                       ],
                                     ),
-                                    shape: BoxShape.circle,
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: AppColors.primaryTerracotta
-                                            .withValues(alpha: 0.35),
-                                        blurRadius: 16,
-                                        offset: const Offset(0, 6),
-                                      ),
-                                    ],
                                   ),
-                                  child: Center(
-                                    child: Text(
-                                      initial,
-                                      style: AppTypography.heading2.copyWith(
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.bold,
-                                      ),
+                                  child: CustomPaint(
+                                    painter: BatikKawungPainter(
+                                      color: Colors.white.withValues(alpha: 0.09),
+                                      spacing: 34,
                                     ),
                                   ),
                                 ),
-                                const SizedBox(width: AppDimens.paddingMd),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
+
+                                // Overlapping CircleAvatar + Camera IconButton
+                                Align(
+                                  alignment: Alignment.bottomCenter,
+                                  child: Stack(
+                                    alignment: Alignment.bottomRight,
                                     children: [
-                                      Text(
-                                        userName,
-                                        key: const Key('profile_user_name'),
-                                        style: AppTypography.heading3.copyWith(
-                                          color: primaryText,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                                      const SizedBox(height: 4),
-                                      Text(
-                                        userEmail,
-                                        key: const Key('profile_user_email'),
-                                        style: AppTypography.bodySmall().copyWith(
-                                          color: secondaryText,
-                                        ),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                                      const SizedBox(height: 8),
                                       Container(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 9,
-                                          vertical: 3.5,
-                                        ),
                                         decoration: BoxDecoration(
-                                          color: AppColors.forestEmerald
-                                              .withValues(alpha: 0.16),
-                                          borderRadius: BorderRadius.circular(
-                                            AppDimens.radiusSm,
+                                          shape: BoxShape.circle,
+                                          border: Border.all(
+                                            color: cardBg,
+                                            width: 4,
                                           ),
-                                        ),
-                                        child: Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            Icon(
-                                              Icons.verified_rounded,
-                                              color: isDark
-                                                  ? AppColors.forestEmeraldLight
-                                                  : AppColors.forestEmeraldDark,
-                                              size: 13,
-                                            ),
-                                            const SizedBox(width: 4),
-                                            Text(
-                                              explorerRank,
-                                              style: AppTypography.caption
-                                                  .copyWith(
-                                                color: isDark
-                                                    ? AppColors
-                                                        .forestEmeraldLight
-                                                    : AppColors
-                                                        .forestEmeraldDark,
-                                                fontWeight: FontWeight.w700,
-                                              ),
+                                          boxShadow: [
+                                            BoxShadow(
+                                              color: AppColors.primaryTerracotta
+                                                  .withValues(alpha: 0.32),
+                                              blurRadius: 14,
+                                              offset: const Offset(0, 5),
                                             ),
                                           ],
+                                        ),
+                                        child: CircleAvatar(
+                                          radius: 42,
+                                          backgroundColor:
+                                              AppColors.primaryTerracotta,
+                                          child: avatarIcon != null
+                                              ? Icon(
+                                                  avatarIcon,
+                                                  color: Colors.white,
+                                                  size: 36,
+                                                )
+                                              : Text(
+                                                  initial,
+                                                  style: AppTypography.heading2
+                                                      .copyWith(
+                                                    color: Colors.white,
+                                                    fontWeight: FontWeight.bold,
+                                                  ),
+                                                ),
+                                        ),
+                                      ),
+                                      Container(
+                                        decoration: BoxDecoration(
+                                          color: isDark
+                                              ? AppColors.elevatedObsidian
+                                              : AppColors.surfaceLight,
+                                          shape: BoxShape.circle,
+                                          border: Border.all(
+                                            color: AppColors.primaryTerracotta
+                                                .withValues(alpha: 0.45),
+                                          ),
+                                        ),
+                                        child: IconButton(
+                                          key: const Key(
+                                            'profile_avatar_camera_button',
+                                          ),
+                                          tooltip: 'Ganti Avatar',
+                                          constraints: const BoxConstraints(
+                                            minWidth: 32,
+                                            minHeight: 32,
+                                          ),
+                                          padding: EdgeInsets.zero,
+                                          icon: const Icon(
+                                            Icons.camera_alt_rounded,
+                                            size: 16,
+                                            color: AppColors.primaryTerracotta,
+                                          ),
+                                          onPressed: () =>
+                                              _showAvatarPickerSheet(
+                                            context,
+                                            user?.avatarPreset,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(18, 10, 18, 18),
+                            child: Column(
+                              children: [
+                                Text(
+                                  userName,
+                                  key: const Key('profile_user_name'),
+                                  style: AppTypography.heading3.copyWith(
+                                    color: primaryText,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                const SizedBox(height: 3),
+                                Text(
+                                  userEmail,
+                                  key: const Key('profile_user_email'),
+                                  style: AppTypography.bodySmall().copyWith(
+                                    color: secondaryText,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                const SizedBox(height: 8),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                    vertical: 4,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.forestEmerald
+                                        .withValues(alpha: 0.16),
+                                    borderRadius: BorderRadius.circular(20),
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(
+                                        Icons.verified_rounded,
+                                        color: isDark
+                                            ? AppColors.forestEmeraldLight
+                                            : AppColors.forestEmeraldDark,
+                                        size: 14,
+                                      ),
+                                      const SizedBox(width: 5),
+                                      Text(
+                                        explorerRank,
+                                        style: AppTypography.caption.copyWith(
+                                          color: isDark
+                                              ? AppColors.forestEmeraldLight
+                                              : AppColors.forestEmeraldDark,
+                                          fontWeight: FontWeight.w700,
                                         ),
                                       ),
                                     ],
@@ -403,6 +784,49 @@ class ProfileScreen extends StatelessWidget {
                           ),
                         ],
                       ),
+                    ),
+                  ),
+
+                  const SizedBox(height: AppDimens.paddingLg),
+
+                  // 2. Modular ProfileInfoItem Section with Edit Profile (Pertemuan 5 & 13)
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppDimens.paddingMd,
+                      vertical: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: cardBg,
+                      borderRadius: BorderRadius.circular(AppDimens.radiusLg),
+                      border: Border.all(color: borderColor),
+                    ),
+                    child: Column(
+                      children: [
+                        ProfileInfoItem(
+                          icon: Icons.lock_rounded,
+                          label: 'Pengguna',
+                          value: userEmail,
+                          iconColor: Colors.amber.shade700,
+                        ),
+                        Divider(color: borderColor, height: 1),
+                        ProfileInfoItem(
+                          icon: Icons.person_rounded,
+                          label: 'Nama',
+                          value: userName,
+                          showEditIcon: true,
+                          onEditPressed: () =>
+                              _showEditNameDialog(context, userName),
+                          iconColor: Colors.blue,
+                        ),
+                        Divider(color: borderColor, height: 1),
+                        ProfileInfoItem(
+                          icon: Icons.favorite_rounded,
+                          label: 'Favorit',
+                          value: '$totalFavorites hidangan',
+                          iconColor: Colors.red,
+                        ),
+                      ],
                     ),
                   ),
 
@@ -654,6 +1078,40 @@ class ProfileScreen extends StatelessWidget {
                         ),
                         Divider(color: borderColor, height: 1),
                         _SettingRow(
+                          icon: isConnected
+                              ? Icons.cloud_done_rounded
+                              : Icons.cloud_off_rounded,
+                          title: 'Status Koneksi Internet',
+                          subtitle: isConnected
+                              ? 'Terhubung ($connectionLabel)'
+                              : 'Luring (Mode Offline Aktif)',
+                          onTap: () {
+                            HapticFeedback.lightImpact();
+                            Navigator.pushNamed(context, '/connectivity');
+                          },
+                          trailing: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Container(
+                                width: 9,
+                                height: 9,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: isConnected
+                                      ? const Color(0xFF2E9E5B)
+                                      : AppColors.errorRed,
+                                ),
+                              ),
+                              const SizedBox(width: 6),
+                              Icon(
+                                Icons.chevron_right_rounded,
+                                color: secondaryText,
+                              ),
+                            ],
+                          ),
+                        ),
+                        Divider(color: borderColor, height: 1),
+                        _SettingRow(
                           icon: Icons.auto_awesome_rounded,
                           title: 'Panduan Awal Aplikasi',
                           subtitle: 'Lihat kembali pengenalan Nusa Food',
@@ -667,10 +1125,15 @@ class ProfileScreen extends StatelessWidget {
                           ),
                         ),
                         Divider(color: borderColor, height: 1),
-                        const _SettingRow(
+                        _SettingRow(
                           icon: Icons.info_outline_rounded,
-                          title: 'Versi Aplikasi',
+                          title: 'Versi & Tentang Aplikasi',
                           subtitle: 'Nusa Food v1.0.0 (Build Produksi)',
+                          onTap: () => _showAboutAppDialog(context),
+                          trailing: Icon(
+                            Icons.chevron_right_rounded,
+                            color: secondaryText,
+                          ),
                         ),
                       ],
                     ),
@@ -678,7 +1141,7 @@ class ProfileScreen extends StatelessWidget {
 
                   const SizedBox(height: AppDimens.paddingXl),
 
-                  // Logout Button
+                  // Logout Button (preserved key for automated tests)
                   CustomButton(
                     key: const Key('profile_logout_button'),
                     text: 'Keluar dari Akun',
@@ -799,9 +1262,7 @@ class _SettingRow extends StatelessWidget {
         children: [
           Icon(
             icon,
-            color: isDark
-                ? AppColors.textSecondaryDark
-                : AppColors.textLightSecondary,
+            color: AppColors.primaryTerracotta,
             size: 22,
           ),
           const SizedBox(width: AppDimens.paddingMd),
@@ -836,15 +1297,13 @@ class _SettingRow extends StatelessWidget {
     );
 
     if (onTap != null) {
-      return Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(AppDimens.radiusMd),
-          child: content,
-        ),
+      content = InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(AppDimens.radiusMd),
+        child: content,
       );
     }
+
     return content;
   }
 }

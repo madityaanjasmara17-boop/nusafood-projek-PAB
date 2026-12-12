@@ -1,28 +1,41 @@
 import 'package:flutter/foundation.dart';
 import '../core/utils/validator.dart';
 import '../data/datasources/local_auth_source.dart';
-import '../data/models/user_model.dart';
 import '../data/models/auth_session_model.dart';
+import '../data/models/user_model.dart';
 
-/// Contract definition matching PROJECT.md interface contract.
+/// Contract defining authentication state and operations for Nusa Food.
 abstract class IAuthProvider {
+  /// Whether a user is currently signed in.
   bool get isLoggedIn;
+
+  /// The currently authenticated [UserModel], or `null` when browsing as guest.
   UserModel? get currentUser;
+
+  /// The latest authentication error message, or `null` when there is no error.
   String? get errorMessage;
+
+  /// Registers a new local user account and signs in upon success.
   Future<bool> register({
     required String name,
     required String email,
     required String password,
   });
+
+  /// Signs in an existing local user account using [email] and [password].
   Future<bool> login({
     required String email,
     required String password,
   });
+
+  /// Signs out the active user and clears the persisted session.
   Future<void> logout();
+
+  /// Restores any persisted user session on application startup.
   Future<void> checkSession();
 }
 
-/// Provider managing authentication state, session hydration, and error notifications.
+/// State provider managing authentication, profile editing, and session hydration.
 class AuthProvider extends ChangeNotifier implements IAuthProvider {
   final LocalAuthSource _localAuthSource;
 
@@ -32,6 +45,7 @@ class AuthProvider extends ChangeNotifier implements IAuthProvider {
   bool _isLoading = false;
   AuthSessionModel _session = AuthSessionModel.unauthenticated();
 
+  /// Creates an [AuthProvider] backed by [localAuthSource].
   AuthProvider({LocalAuthSource? localAuthSource})
       : _localAuthSource = localAuthSource ?? LocalAuthSource();
 
@@ -44,8 +58,10 @@ class AuthProvider extends ChangeNotifier implements IAuthProvider {
   @override
   String? get errorMessage => _errorMessage;
 
+  /// Whether an authentication or profile update request is currently running.
   bool get isLoading => _isLoading;
 
+  /// The active [AuthSessionModel] snapshot.
   AuthSessionModel get session => _session;
 
   void _setLoading(bool value) {
@@ -53,7 +69,7 @@ class AuthProvider extends ChangeNotifier implements IAuthProvider {
     notifyListeners();
   }
 
-  /// Clears any existing error message and notifies listeners.
+  /// Clears any existing [errorMessage] and notifies listeners.
   void clearError() {
     if (_errorMessage != null) {
       _errorMessage = null;
@@ -70,7 +86,6 @@ class AuthProvider extends ChangeNotifier implements IAuthProvider {
     _errorMessage = null;
     _setLoading(true);
 
-    // Preliminary validation using Validator utility
     final nameError = Validator.validateName(name);
     if (nameError != null) {
       _errorMessage = nameError;
@@ -172,6 +187,54 @@ class AuthProvider extends ChangeNotifier implements IAuthProvider {
     }
   }
 
+  /// Updates the active user's display [name] and optional [avatarPreset].
+  ///
+  /// Returns `true` when the profile is updated and persisted locally.
+  Future<bool> updateProfile({
+    required String name,
+    String? avatarPreset,
+    bool updateAvatar = false,
+  }) async {
+    final user = _currentUser;
+    if (user == null) {
+      _errorMessage = 'Silakan masuk terlebih dahulu untuk mengedit profil';
+      notifyListeners();
+      return false;
+    }
+
+    final nameError = Validator.validateName(name);
+    if (nameError != null) {
+      _errorMessage = nameError;
+      notifyListeners();
+      return false;
+    }
+
+    _errorMessage = null;
+    _setLoading(true);
+
+    try {
+      final updated = await _localAuthSource.updateUserProfile(
+        userId: user.id,
+        name: name,
+        avatarPreset: avatarPreset,
+        updateAvatar: updateAvatar,
+      );
+      _currentUser = updated;
+      _session = AuthSessionModel.fromUser(updated);
+      _errorMessage = null;
+      _setLoading(false);
+      return true;
+    } on AuthException catch (e) {
+      _errorMessage = e.message;
+      _setLoading(false);
+      return false;
+    } catch (e) {
+      _errorMessage = 'Gagal memperbarui profil: $e';
+      _setLoading(false);
+      return false;
+    }
+  }
+
   @override
   Future<void> logout() async {
     _setLoading(true);
@@ -199,7 +262,6 @@ class AuthProvider extends ChangeNotifier implements IAuthProvider {
           _session = activeSession;
           _errorMessage = null;
         } else {
-          // Stale session pointing to removed user
           await _localAuthSource.clearSession();
           _currentUser = null;
           _isLoggedIn = false;

@@ -4,15 +4,19 @@ import 'package:provider/provider.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_typography.dart';
 import '../../../core/utils/responsive_utils.dart';
+import '../../../data/models/food_model.dart';
 import '../../../logic/search_provider.dart';
+import '../detail/food_detail_screen.dart';
 import '../home/widgets/food_card.dart';
 
-/// Real-time Smart Search Screen with:
-/// - Full Light & Dark theme fidelity
-/// - 300ms Debounce + instant multi-parameter matching (Name, City, Province, Island, Taste, Ingredients)
-/// - Recent search history chips with clear action
-/// - Interactive popular suggestions & quick spice/taste discovery tags
+/// Real-time smart search screen supporting ListView and GridView results.
+///
+/// Implements the Pertemuan 5 & 17 SearchScreen specification with a live
+/// [TextField], clear button, `ListView.builder` horizontal [Card] results
+/// featuring [ClipRRect] thumbnails and [Hero] transitions to
+/// [FoodDetailScreen], plus a quick List/Grid layout toggle.
 class SearchScreen extends StatefulWidget {
+  /// Creates a [SearchScreen].
   const SearchScreen({super.key});
 
   @override
@@ -22,6 +26,7 @@ class SearchScreen extends StatefulWidget {
 class _SearchScreenState extends State<SearchScreen> {
   late final TextEditingController _textController;
   late final FocusNode _focusNode;
+  bool _useListView = true;
 
   @override
   void initState() {
@@ -166,16 +171,13 @@ class _SearchScreenState extends State<SearchScreen> {
                                 ),
                                 cursorColor: AppColors.primaryTerracotta,
                                 textInputAction: TextInputAction.search,
-                                onChanged: (val) {
-                                  searchProvider.onQueryChanged(val);
-                                },
-                                onSubmitted: (val) {
-                                  searchProvider.searchImmediate(val);
-                                },
+                                onChanged: searchProvider.onQueryChanged,
+                                onSubmitted: searchProvider.searchImmediate,
                                 decoration: InputDecoration(
                                   hintText:
                                       'Cari masakan, kota, bumbu, atau pulau...',
-                                  hintStyle: AppTypography.bodyMedium().copyWith(
+                                  hintStyle:
+                                      AppTypography.bodyMedium().copyWith(
                                     color: secondaryText,
                                     fontSize: 13.5,
                                   ),
@@ -186,6 +188,7 @@ class _SearchScreenState extends State<SearchScreen> {
                                   ),
                                   suffixIcon: query.isNotEmpty
                                       ? IconButton(
+                                          key: const Key('search_clear_button'),
                                           icon: Icon(
                                             Icons.close_rounded,
                                             size: 18,
@@ -290,7 +293,8 @@ class _SearchScreenState extends State<SearchScreen> {
                                     ),
                                     child: Text(
                                       tag,
-                                      style: AppTypography.labelSmall().copyWith(
+                                      style:
+                                          AppTypography.labelSmall().copyWith(
                                         color: isCurrentTag
                                             ? Colors.white
                                             : primaryText,
@@ -356,7 +360,8 @@ class _SearchScreenState extends State<SearchScreen> {
                                   return InputChip(
                                     label: Text(
                                       term,
-                                      style: AppTypography.labelSmall().copyWith(
+                                      style:
+                                          AppTypography.labelSmall().copyWith(
                                         color: primaryText,
                                         fontWeight: FontWeight.w500,
                                       ),
@@ -449,17 +454,51 @@ class _SearchScreenState extends State<SearchScreen> {
 
                     const SliverToBoxAdapter(child: SizedBox(height: 12)),
 
-                    // 3. Results Count Banner
+                    // 3. Results Count Banner + List/Grid View Toggle (Pertemuan 17)
                     if (query.isNotEmpty && results.isNotEmpty)
                       SliverToBoxAdapter(
                         child: Padding(
                           padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-                          child: Text(
-                            'Ditemukan ${results.length} hidangan untuk "$query"',
-                            style: AppTypography.bodySmall().copyWith(
-                              color: secondaryText,
-                              fontWeight: FontWeight.w600,
-                            ),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  'Ditemukan ${results.length} hidangan untuk "$query"',
+                                  style: AppTypography.bodySmall().copyWith(
+                                    color: secondaryText,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                              Container(
+                                decoration: BoxDecoration(
+                                  color: cardBg,
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(color: borderColor),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    _ViewModeButton(
+                                      key: const Key('search_view_list_button'),
+                                      icon: Icons.view_list_rounded,
+                                      isSelected: _useListView,
+                                      tooltip: 'Tampilan Daftar',
+                                      onTap: () =>
+                                          setState(() => _useListView = true),
+                                    ),
+                                    _ViewModeButton(
+                                      key: const Key('search_view_grid_button'),
+                                      icon: Icons.grid_view_rounded,
+                                      isSelected: !_useListView,
+                                      tooltip: 'Tampilan Grid',
+                                      onTap: () =>
+                                          setState(() => _useListView = false),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ),
@@ -583,6 +622,28 @@ class _SearchScreenState extends State<SearchScreen> {
                           ),
                         ),
                       )
+                    else if (_useListView)
+                      SliverPadding(
+                        padding: const EdgeInsets.fromLTRB(16, 4, 16, 108),
+                        sliver: SliverToBoxAdapter(
+                          child: ListView.builder(
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            itemCount: results.length,
+                            itemBuilder: (context, index) {
+                              return _SearchResultListCard(
+                                food: results[index],
+                                isDark: isDark,
+                                cardBg: cardBg,
+                                borderColor: borderColor,
+                                primaryText: primaryText,
+                                secondaryText: secondaryText,
+                                goldAccent: goldAccent,
+                              );
+                            },
+                          ),
+                        ),
+                      )
                     else
                       SliverPadding(
                         padding: const EdgeInsets.fromLTRB(16, 4, 16, 108),
@@ -594,13 +655,12 @@ class _SearchScreenState extends State<SearchScreen> {
                             mainAxisSpacing: 12,
                             crossAxisSpacing: 12,
                             childAspectRatio:
-                                ResponsiveUtils.getGridChildAspectRatio(context),
+                                ResponsiveUtils.getGridChildAspectRatio(
+                              context,
+                            ),
                           ),
                           delegate: SliverChildBuilderDelegate(
-                            (context, index) {
-                              final food = results[index];
-                              return FoodCard(food: food);
-                            },
+                            (context, index) => FoodCard(food: results[index]),
                             childCount: results.length,
                           ),
                         ),
@@ -610,6 +670,204 @@ class _SearchScreenState extends State<SearchScreen> {
               ),
             );
           },
+        ),
+      ),
+    );
+  }
+}
+
+class _ViewModeButton extends StatelessWidget {
+  final IconData icon;
+  final bool isSelected;
+  final String tooltip;
+  final VoidCallback onTap;
+
+  const _ViewModeButton({
+    super.key,
+    required this.icon,
+    required this.isSelected,
+    required this.tooltip,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: tooltip,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(8),
+        child: Container(
+          padding: const EdgeInsets.all(6),
+          decoration: BoxDecoration(
+            color: isSelected
+                ? AppColors.primaryTerracotta.withValues(alpha: 0.16)
+                : Colors.transparent,
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Icon(
+            icon,
+            size: 18,
+            color: isSelected
+                ? AppColors.primaryTerracotta
+                : AppColors.textDarkSecondary,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SearchResultListCard extends StatelessWidget {
+  final FoodModel food;
+  final bool isDark;
+  final Color cardBg;
+  final Color borderColor;
+  final Color primaryText;
+  final Color secondaryText;
+  final Color goldAccent;
+
+  const _SearchResultListCard({
+    required this.food,
+    required this.isDark,
+    required this.cardBg,
+    required this.borderColor,
+    required this.primaryText,
+    required this.secondaryText,
+    required this.goldAccent,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () {
+        HapticFeedback.lightImpact();
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => FoodDetailScreen(food: food),
+          ),
+        );
+      },
+      child: Card(
+        color: cardBg,
+        elevation: isDark ? 0 : 1.5,
+        margin: const EdgeInsets.symmetric(vertical: 6),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(color: borderColor),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(10),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Hero(
+                tag: 'food-image-${food.id}',
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Image.asset(
+                    food.imagePath,
+                    width: 96,
+                    height: 92,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, __, ___) => Container(
+                      width: 96,
+                      height: 92,
+                      color: AppColors.elevatedObsidian,
+                      child: const Icon(
+                        Icons.restaurant_rounded,
+                        color: AppColors.kunyitGold,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.primaryTerracotta
+                                .withValues(alpha: 0.14),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Text(
+                            food.category,
+                            style: AppTypography.labelSmall().copyWith(
+                              color: AppColors.primaryTerracotta,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 10,
+                            ),
+                          ),
+                        ),
+                        const Spacer(),
+                        Icon(
+                          Icons.star_rounded,
+                          size: 15,
+                          color: goldAccent,
+                        ),
+                        const SizedBox(width: 3),
+                        Text(
+                          food.rating.toStringAsFixed(1),
+                          style: AppTypography.labelSmall().copyWith(
+                            color: goldAccent,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      food.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypography.titleMedium().copyWith(
+                        color: primaryText,
+                        fontWeight: FontWeight.w800,
+                        fontSize: 15.5,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Row(
+                      children: [
+                        const Icon(
+                          Icons.place,
+                          size: 14,
+                          color: AppColors.primaryTerracotta,
+                        ),
+                        const SizedBox(width: 4),
+                        Expanded(
+                          child: Text(
+                            '${food.originCity}, ${food.originProvince}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTypography.bodySmall().copyWith(
+                              color: secondaryText,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 4),
+              Icon(
+                Icons.chevron_right_rounded,
+                color: secondaryText.withValues(alpha: 0.7),
+              ),
+            ],
+          ),
         ),
       ),
     );

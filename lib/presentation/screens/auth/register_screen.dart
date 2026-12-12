@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -33,12 +34,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _confirmPasswordFocus = FocusNode();
 
   bool _obscurePassword = true;
+  late final TapGestureRecognizer _loginTapRecognizer;
   bool _obscureConfirmPassword = true;
   String _passwordInput = '';
 
   @override
   void initState() {
     super.initState();
+    _loginTapRecognizer = TapGestureRecognizer()
+      ..onTap = _navigateBackToLogin;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         context.read<AuthProvider>().clearError();
@@ -56,6 +60,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     _emailFocus.dispose();
     _passwordFocus.dispose();
     _confirmPasswordFocus.dispose();
+    _loginTapRecognizer.dispose();
     super.dispose();
   }
 
@@ -456,36 +461,39 @@ class _RegisterScreenState extends State<RegisterScreen> {
           ),
           const SizedBox(height: AppDimens.paddingLg),
 
-          // Footer: Link to Login
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                'Sudah memiliki akun?',
-                style: GoogleFonts.plusJakartaSans(
-                  fontSize: 13,
-                  color: secondaryText,
-                ),
-              ),
-              TextButton(
-                key: const Key('register_to_login_button'),
-                onPressed: () {
-                  Navigator.pop(context);
-                },
-                style: TextButton.styleFrom(
-                  foregroundColor: AppColors.primaryTerracotta,
-                  padding: const EdgeInsets.only(left: 6),
-                ),
-                child: Text(
-                  'Masuk',
-                  style: GoogleFonts.plusJakartaSans(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.primaryTerracotta,
+          // Footer: Link to Login using RichText + TextSpan + TapGestureRecognizer (Pertemuan 14)
+          Center(
+            child: GestureDetector(
+              key: const Key('register_to_login_button'),
+              onTap: _navigateBackToLogin,
+              behavior: HitTestBehavior.opaque,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
+                child: RichText(
+                  textAlign: TextAlign.center,
+                  text: TextSpan(
+                    text: 'Sudah memiliki akun? ',
+                    style: GoogleFonts.plusJakartaSans(
+                      fontSize: 13,
+                      color: secondaryText,
+                    ),
+                    children: [
+                      TextSpan(
+                        text: 'Masuk',
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.primaryTerracotta,
+                          decoration: TextDecoration.underline,
+                          decorationColor: AppColors.primaryTerracotta,
+                        ),
+                        recognizer: _loginTapRecognizer,
+                      ),
+                    ],
                   ),
                 ),
               ),
-            ],
+            ),
           ),
           const SizedBox(height: AppDimens.paddingSm),
 

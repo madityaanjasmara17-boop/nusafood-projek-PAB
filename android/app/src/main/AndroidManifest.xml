@@ -1,6 +1,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Izin akses internet dan status jaringan untuk pengecekan konektivitas & galeri daring -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+
     <application
-        android:label="nusa_food"
+        android:label="Nusa Food"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
